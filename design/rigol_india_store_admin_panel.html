@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — RIGOL India Store</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'rigol-green': '#003740',
+        'rigol-orange': '#B95118',
+        'rigol-yellow': '#EAB308',
+        'primary': '#003740',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D5F6FF',
+        'on-primary-container': '#001F25',
+        'secondary': '#B95118',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE7',
+        'on-secondary-container': '#351000',
+        'tertiary': '#EAB308',
+        'on-tertiary': '#251A00',
+        'tertiary-container': '#FFEFD3',
+        'on-tertiary-container': '#251A00',
+        'surface': '#FFFFFF',
+        'surface-dim': '#EBF2F4',
+        'surface-container-low': '#F7FDFF',
+        'surface-container': '#EBF2F4',
+        'surface-container-high': '#DCE4E6',
+        'on-surface': '#151D1F',
+        'on-surface-variant': '#40484A',
+        'outline': '#586062',
+        'outline-variant': '#C0C8CA',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;600&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Left Admin Sidebar -->
+    <aside class="w-64 shrink-0 bg-primary text-on-primary border-r-4 border-secondary min-h-[1024px] flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand -->
+        <a href="../home/RigolStoreHome.html" class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded bg-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-on-secondary text-headline-md" aria-hidden="true">electric_bolt</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-primary leading-none">RIGOL</span>
+            <span class="font-label text-label-sm text-tertiary uppercase tracking-wider">Store Admin</span>
+          </div>
+        </a>
+
+        <!-- Nav Links -->
+        <nav aria-label="Admin sections" class="flex flex-col gap-gutter-xs font-label text-label-lg">
+          <a href="#overview" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="#orders" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-primary hover:bg-secondary/20 transition-colors">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+              <span>Orders</span>
+            </span>
+            <span class="px-gutter-xs py-0.5 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm tabular-nums">12</span>
+          </a>
+          <a href="#inventory" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary hover:bg-secondary/20 transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span>Inventory</span>
+          </a>
+          <a href="#calibration" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary hover:bg-secondary/20 transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+            <span>Calibration QA</span>
+          </a>
+          <a href="#gst" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary hover:bg-secondary/20 transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span>GST Invoices</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-outline pt-gutter-md flex flex-col gap-gutter-sm">
+        <a href="../home/RigolStoreHome.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-primary-container hover:text-tertiary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Back to Storefront</span>
+        </a>
+        <span class="font-body text-body-sm text-primary-container">Bangalore Hub · Ops Lead</span>
+      </div>
+    </aside>
+
+    <!-- 2. Main Admin Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Admin Header -->
+      <header class="bg-surface border-b border-outline-variant px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col">
+          <h1 class="font-display text-headline-lg text-primary">Operations &amp; Store Overview</h1>
+          <p class="font-body text-body-sm text-on-surface-variant">Real-time order queue, calibration QA, and RIGOL India inventory</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary text-on-tertiary font-label text-label-sm">02 Dec 2026</span>
+          <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Add Instrument</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- 3. KPI Cards -->
+        <section id="overview" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+          <div class="rounded-md bg-secondary-container border-2 border-secondary p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-secondary-container">Monthly Revenue</span>
+            <span class="font-display text-display-lg-mobile text-on-secondary-container tabular-nums">₹18,42,500</span>
+            <span class="font-body text-body-sm text-on-secondary-container">+14.2% vs last month</span>
+          </div>
+
+          <div class="rounded-md bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Pending Calibration QA</span>
+            <span class="font-display text-display-lg-mobile text-primary tabular-nums">4 Orders</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Due for dispatch today</span>
+          </div>
+
+          <div class="rounded-md bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Low Stock Alerts</span>
+            <span class="font-display text-display-lg-mobile text-secondary tabular-nums">2 SKUs</span>
+            <span class="font-body text-body-sm text-on-surface-variant">RSA800 &amp; MHO2000</span>
+          </div>
+
+          <div class="rounded-md bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">GST B2B Orders</span>
+            <span class="font-display text-display-lg-mobile text-primary tabular-nums">28</span>
+            <span class="font-body text-body-sm text-on-surface-variant">100% GSTIN Verified</span>
+          </div>
+        </section>
+
+        <!-- 4. Orders Queue & Inventory Split -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left 8 cols: Order Fulfillment Queue -->
+          <div id="orders" class="xl:col-span-8 rounded-md bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+              <h2 class="font-headline text-headline-md text-primary">Order Fulfillment Queue</h2>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="filterAdminOrders(&#39;all&#39;, this)" class="adm-tab px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm">All</button>
+                <button type="button" onclick="filterAdminOrders(&#39;qa&#39;, this)" class="adm-tab px-gutter-sm py-gutter-xs rounded-full border border-outline-variant bg-surface text-on-surface font-label text-label-sm">Calibration QA</button>
+                <button type="button" onclick="filterAdminOrders(&#39;shipped&#39;, this)" class="adm-tab px-gutter-sm py-gutter-xs rounded-full border border-outline-variant bg-surface text-on-surface font-label text-label-sm">Dispatched</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+                    <th class="py-gutter-sm pr-gutter-md">Order ID</th>
+                    <th class="py-gutter-sm pr-gutter-md">Customer / Lab</th>
+                    <th class="py-gutter-sm pr-gutter-md">Instruments</th>
+                    <th class="py-gutter-sm pr-gutter-md">Amount</th>
+                    <th class="py-gutter-sm pr-gutter-md">Status</th>
+                    <th class="py-gutter-sm text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant font-body text-body-sm">
+                  <tr data-adm-status="qa" class="adm-row">
+                    <td class="py-gutter-md pr-gutter-md font-mono text-mono-md text-primary tabular-nums">#8492</td>
+                    <td class="py-gutter-md pr-gutter-md">
+                      <div class="font-title text-title-md text-on-surface">Dr. Vikram Rao</div>
+                      <div class="text-on-surface-variant">Peenya Lab · GSTIN Verified</div>
+                    </td>
+                    <td class="py-gutter-md pr-gutter-md">DHO804 + DP832A</td>
+                    <td class="py-gutter-md pr-gutter-md font-title text-title-md text-secondary tabular-nums">₹85,400</td>
+                    <td class="py-gutter-md pr-gutter-md">
+                      <span class="px-gutter-sm py-0.5 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm">QA Pending</span>
+                    </td>
+                    <td class="py-gutter-md text-right">
+                      <button type="button" onclick="markDispatched(this)" class="px-gutter-sm py-gutter-xs rounded bg-secondary text-on-secondary font-label text-label-sm hover:opacity-90">Dispatch</button>
+                    </td>
+                  </tr>
+
+                  <tr data-adm-status="qa" class="adm-row">
+                    <td class="py-gutter-md pr-gutter-md font-mono text-mono-md text-primary tabular-nums">#8491</td>
+                    <td class="py-gutter-md pr-gutter-md">
+                      <div class="font-title text-title-md text-on-surface">IIT Madras RF Dept</div>
+                      <div class="text-on-surface-variant">Chennai · PO #IITM-441</div>
+                    </td>
+                    <td class="py-gutter-md pr-gutter-md">RSA800 Analyzer</td>
+                    <td class="py-gutter-md pr-gutter-md font-title text-title-md text-secondary tabular-nums">₹94,200</td>
+                    <td class="py-gutter-md pr-gutter-md">
+                      <span class="px-gutter-sm py-0.5 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm">QA Pending</span>
+                    </td>
+                    <td class="py-gutter-md text-right">
+                      <button type="button" onclick="markDispatched(this)" class="px-gutter-sm py-gutter-xs rounded bg-secondary text-on-secondary font-label text-label-sm hover:opacity-90">Dispatch</button>
+                    </td>
+                  </tr>
+
+                  <tr data-adm-status="shipped" class="adm-row">
+                    <td class="py-gutter-md pr-gutter-md font-mono text-mono-md text-primary tabular-nums">#8488</td>
+                    <td class="py-gutter-md pr-gutter-md">
+                      <div class="font-title text-title-md text-on-surface">Bosch Engineering</div>
+                      <div class="text-on-surface-variant">Adugodi, Bangalore</div>
+                    </td>
+                    <td class="py-gutter-md pr-gutter-md">MHO2000 (×2)</td>
+                    <td class="py-gutter-md pr-gutter-md font-title text-title-md text-secondary tabular-nums">₹2,37,000</td>
+                    <td class="py-gutter-md pr-gutter-md">
+                      <span class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Dispatched</span>
+                    </td>
+                    <td class="py-gutter-md text-right">
+                      <span class="font-mono text-mono-md text-on-surface-variant">AWB 99412</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right 4 cols: Inventory Stock -->
+          <div id="inventory" class="xl:col-span-4 rounded-md bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 class="font-headline text-headline-md text-primary">Inventory Stock</h2>
+              <span class="font-label text-label-sm text-secondary">Bangalore Hub</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between p-gutter-sm rounded bg-surface-container-low border border-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWIC1L6xxACLAM-HH59-RskZIZQABWxWiC5phpxyxQhovLxzT-u3fDSSe3AOeGyNWe-4t_KyCBt6277J4FG9miX_ptLitFmZUXpDf8AIvbyCY2LTI_dZX_XoeR5OWJYaBebVE6RHWQvaIxAR_fi6eQbDuBrsp29J7vximRacz-aVyfV1AH0Wh5j_WWf8ObprOz-stp17ijSRDVQUR5WPJWdbIMo6MPXHfL5Qjv_nx3onO2NNX4pG-PfbEx" alt="DHO804" class="w-10 h-10 rounded object-contain bg-surface p-0.5 border border-outline-variant">
+                  <div class="flex flex-col">
+                    <span class="font-mono text-mono-md text-primary">DHO804</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">₹38,900</span>
+                  </div>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">18 Units</span>
+              </div>
+
+              <div class="flex items-center justify-between p-gutter-sm rounded bg-secondary-container border border-secondary">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDd1YijE7I6jQt6yzn5Swhf6IehqULtES9ynm-e4ej48pwza8UWjc2M1LpY4cUVtiWkQ-4wdxGryI0_S2No90aVMCQiwf1akMtAF-52nWG6tA-An1pL_yYLCW-rwVP-KC7LQtvJmRUjNROjfm8cUTZNB3QWoMSFlxKpYPhw56jLiYNydf_s6D-fPUGV76F3IeG1vyg_nHqN3j0i8RyWcWNZrUTVreYtMk2pFRJGyWIVvJs85qX_sDVU8osvWHKDrsc" alt="RSA800" class="w-10 h-10 rounded object-contain bg-surface p-0.5 border border-outline-variant">
+                  <div class="flex flex-col">
+                    <span class="font-mono text-mono-md text-on-secondary-container">RSA800</span>
+                    <span class="font-body text-body-sm text-on-secondary-container">₹94,200</span>
+                  </div>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums">2 Low</span>
+              </div>
+
+              <div class="flex items-center justify-between p-gutter-sm rounded bg-secondary-container border border-secondary">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWIC1L6xxACLAM-HH59-RskZIZQABWxWiC5phpxyxQhovLxzT-u3fDSSe3AOeGyNWe-4t_KyCBt6277J4FG9miX_ptLitFmZUXpDf8AIvbyCY2LTI_dZX_XoeR5OWJYaBebVE6RHWQvaIxAR_fi6eQbDuBrsp29J7vximRacz-aVyfV1AH0Wh5j_WWf8ObprOz-stp17ijSRDVQUR5WPJWdbIMo6MPXHfL5Qjv_nx3onO2NNX4pG-PfbEx" alt="MHO2000" class="w-10 h-10 rounded object-contain bg-surface p-0.5 border border-outline-variant">
+                  <div class="flex flex-col">
+                    <span class="font-mono text-mono-md text-on-secondary-container">MHO2000</span>
+                    <span class="font-body text-body-sm text-on-secondary-container">₹1,18,500</span>
+                  </div>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums">3 Low</span>
+              </div>
+
+              <div class="flex items-center justify-between p-gutter-sm rounded bg-surface-container-low border border-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCyetqRGA5HAb7kOqxBQC2P2Y7hpKv0960_yVAAuHOTPR7y-MMWJIAnuD-a_Rtr8rnD_vQdAKxafJ6dboHiKEvvWtQGbSbyKTtF5A2xx4bCtYAHf2plPbT10T4GuX-LfmxjZKs_WV7DY-o_JPa_vtQbhnhCWmtR3A3J69r9oroA6dHm35r9T6KxK7WpmXB43sTaMEBwp2_zmedWmBc2MtYD-A8CmJyRswgv9IqgaDJ7EZY7_aBNIGyphRQ" alt="DP832A" class="w-10 h-10 rounded object-contain bg-surface p-0.5 border border-outline-variant">
+                  <div class="flex flex-col">
+                    <span class="font-mono text-mono-md text-primary">DP832A</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">₹46,500</span>
+                  </div>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">11 Units</span>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      window.filterAdminOrders = function (status, tabEl) {
+        document.querySelectorAll('.adm-tab').forEach(function (t) {
+          t.className = 'adm-tab px-gutter-sm py-gutter-xs rounded-full border border-outline-variant bg-surface text-on-surface font-label text-label-sm';
+        });
+        tabEl.className = 'adm-tab px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm';
+        document.querySelectorAll('.adm-row').forEach(function (row) {
+          if (status === 'all' || row.getAttribute('data-adm-status') === status) {
+            row.classList.remove('hidden');
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+      };
+
+      window.markDispatched = function (btn) {
+        var row = btn.closest('tr');
+        if (!row) return;
+        row.setAttribute('data-adm-status', 'shipped');
+        var badge = row.querySelector('td:nth-child(5) span');
+        if (badge) {
+          badge.className = 'px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm';
+          badge.textContent = 'Dispatched';
+        }
+        btn.outerHTML = '<span class="font-mono text-mono-md text-on-surface-variant">AWB 99415</span>';
+      };
+    })();
+  </script>
+
+
+</body></html>

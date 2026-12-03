@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed — RIGOL India Store (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'rigol-green': '#003740',
+        'rigol-orange': '#B95118',
+        'rigol-yellow': '#EAB308',
+        'primary': '#003740',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D5F6FF',
+        'on-primary-container': '#001F25',
+        'secondary': '#B95118',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE7',
+        'on-secondary-container': '#351000',
+        'tertiary': '#EAB308',
+        'on-tertiary': '#251A00',
+        'tertiary-container': '#FFEFD3',
+        'on-tertiary-container': '#251A00',
+        'surface': '#FFFFFF',
+        'surface-dim': '#EBF2F4',
+        'surface-container-low': '#F7FDFF',
+        'surface-container': '#EBF2F4',
+        'surface-container-high': '#DCE4E6',
+        'on-surface': '#151D1F',
+        'on-surface-variant': '#40484A',
+        'outline': '#586062',
+        'outline-variant': '#C0C8CA',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;600&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Top Utility Bar -->
+    <div class="bg-primary text-on-primary border-b-2 border-secondary">
+      <div class="px-gutter-md py-gutter-xs">
+        <p class="font-body text-body-sm text-on-primary">
+          <span class="inline-block w-2 h-2 rounded-full bg-secondary mr-gutter-xs align-middle"></span>
+          Free shipping above ₹25,000 · GST Invoice
+        </p>
+      </div>
+    </div>
+
+    <!-- 2. Mobile Header -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30 shadow-sm">
+      <div class="px-gutter-md py-gutter-sm flex items-center justify-between">
+        <a href="../home-mobile/RigolStoreHomeMobile.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+          <span>RIGOL Store</span>
+        </a>
+        <span class="px-gutter-sm py-0.5 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm">Order Confirmed</span>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- 3. Confirmation Hero -->
+      <section class="bg-primary text-on-primary border-b-4 border-secondary px-gutter-md py-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-11 h-11 rounded-full bg-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-on-secondary text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-mono text-mono-md text-tertiary tabular-nums">#RIGOL-IN-2026-8492</span>
+            <h1 class="font-display text-display-lg-mobile text-on-primary">Order Confirmed</h1>
+          </div>
+        </div>
+        <p class="font-body text-body-sm text-primary-container">
+          Thank you, Dr. Vikram Rao. Your GST tax invoice is ready and instruments are queued for calibration QA.
+        </p>
+        <div class="rounded bg-surface text-on-surface px-gutter-sm py-gutter-xs flex items-center justify-between">
+          <span class="font-label text-label-sm text-primary">Est. Delivery</span>
+          <span class="font-title text-title-md text-secondary">Fri, 05 Dec 2026</span>
+        </div>
+      </section>
+
+      <div class="px-gutter-md flex flex-col gap-gutter-lg pb-gutter-lg">
+        <!-- 4. Ordered Items -->
+        <section class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-primary border-b border-outline-variant pb-gutter-xs">Instruments (2)</h2>
+
+          <div class="flex items-center gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWIC1L6xxACLAM-HH59-RskZIZQABWxWiC5phpxyxQhovLxzT-u3fDSSe3AOeGyNWe-4t_KyCBt6277J4FG9miX_ptLitFmZUXpDf8AIvbyCY2LTI_dZX_XoeR5OWJYaBebVE6RHWQvaIxAR_fi6eQbDuBrsp29J7vximRacz-aVyfV1AH0Wh5j_WWf8ObprOz-stp17ijSRDVQUR5WPJWdbIMo6MPXHfL5Qjv_nx3onO2NNX4pG-PfbEx" alt="DHO804" class="w-16 h-16 rounded bg-surface-container-low object-contain p-1 border border-outline-variant">
+            <div class="flex-1">
+              <span class="font-mono text-mono-md text-primary">DHO804</span>
+              <h3 class="font-title text-title-md text-on-surface">70MHz Oscilloscope</h3>
+              <span class="font-body text-body-sm text-on-surface-variant">Qty: 1</span>
+            </div>
+            <span class="font-title text-title-md text-secondary tabular-nums">₹38,900</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCyetqRGA5HAb7kOqxBQC2P2Y7hpKv0960_yVAAuHOTPR7y-MMWJIAnuD-a_Rtr8rnD_vQdAKxafJ6dboHiKEvvWtQGbSbyKTtF5A2xx4bCtYAHf2plPbT10T4GuX-LfmxjZKs_WV7DY-o_JPa_vtQbhnhCWmtR3A3J69r9oroA6dHm35r9T6KxK7WpmXB43sTaMEBwp2_zmedWmBc2MtYD-A8CmJyRswgv9IqgaDJ7EZY7_aBNIGyphRQ" alt="DP832A" class="w-16 h-16 rounded bg-surface-container-low object-contain p-1 border border-outline-variant">
+            <div class="flex-1">
+              <span class="font-mono text-mono-md text-primary">DP832A</span>
+              <h3 class="font-title text-title-md text-on-surface">DC Power Supply</h3>
+              <span class="font-body text-body-sm text-on-surface-variant">Qty: 1</span>
+            </div>
+            <span class="font-title text-title-md text-secondary tabular-nums">₹46,500</span>
+          </div>
+        </section>
+
+        <!-- 5. Delivery & GSTIN -->
+        <section class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-primary">Delivery &amp; GSTIN</h2>
+          <p class="font-title text-title-md text-on-surface">Dr. Vikram Rao</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Peenya Phase II, Bangalore - 560058</p>
+          <p class="font-mono text-mono-md text-primary">GSTIN: 29AABCA1234D1Z5</p>
+        </section>
+
+        <!-- 6. Payment Receipt & Actions -->
+        <section class="rounded-md bg-secondary-container border-2 border-secondary p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between font-body text-body-sm text-on-secondary-container">
+            <span>Taxable Value</span>
+            <span class="tabular-nums">₹72,373</span>
+          </div>
+          <div class="flex items-center justify-between font-body text-body-sm text-on-secondary-container">
+            <span>GST (18%)</span>
+            <span class="tabular-nums">₹13,027</span>
+          </div>
+          <div class="flex items-center justify-between font-body text-body-sm text-on-secondary-container">
+            <span>Insured Courier</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">FREE</span>
+          </div>
+          <div class="border-t border-secondary pt-gutter-sm flex items-baseline justify-between">
+            <span class="font-headline text-headline-md text-on-secondary-container">Total Paid</span>
+            <span class="font-display text-display-lg-mobile text-on-secondary-container tabular-nums">₹85,400</span>
+          </div>
+
+          <a href="../catalog-mobile/RigolProductCatalogMobile.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg">Continue Shopping</span>
+          </a>
+
+          <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+            <span data-design-text-token="label-lg">Track Shipment</span>
+          </button>
+        </section>
+      </div>
+    </main>
+
+    <!-- 7. Footer -->
+    <footer class="bg-primary text-on-primary border-t-4 border-secondary px-gutter-md py-gutter-md text-center">
+      <p class="font-body text-body-sm text-primary-container">© 2026 RIGOL India Store. All Rights Reserved.</p>
+    </footer>
+
+  </div>
+
+
+</body></html>

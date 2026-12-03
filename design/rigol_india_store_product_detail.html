@@ -1,0 +1,781 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DHO804 70MHz 12-Bit Oscilloscope — RIGOL India Store</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'rigol-green': '#003740',
+        'rigol-orange': '#B95118',
+        'rigol-yellow': '#EAB308',
+        'primary': '#003740',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D5F6FF',
+        'on-primary-container': '#001F25',
+        'secondary': '#B95118',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE7',
+        'on-secondary-container': '#351000',
+        'tertiary': '#EAB308',
+        'on-tertiary': '#251A00',
+        'tertiary-container': '#FFEFD3',
+        'on-tertiary-container': '#251A00',
+        'surface': '#FFFFFF',
+        'surface-dim': '#EBF2F4',
+        'surface-container-low': '#F7FDFF',
+        'surface-container': '#EBF2F4',
+        'surface-container-high': '#DCE4E6',
+        'on-surface': '#151D1F',
+        'on-surface-variant': '#40484A',
+        'outline': '#586062',
+        'outline-variant': '#C0C8CA',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;600&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Top Utility Bar -->
+    <div class="bg-primary text-on-primary border-b-2 border-secondary">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-sm text-on-primary">
+          <span class="inline-block w-2 h-2 rounded-full bg-secondary mr-gutter-xs align-middle"></span>
+          Get free insured shipping on orders above ₹25,000 · GST Tax Invoice Included
+        </p>
+        <div class="flex items-center gap-gutter-md font-label text-label-sm">
+          <a href="#support" class="hover:text-tertiary transition-colors duration-state-change text-on-primary">Support Center</a>
+          <span class="opacity-40" aria-hidden="true">|</span>
+          <a href="#about" class="hover:text-tertiary transition-colors duration-state-change text-on-primary">About RIGOL</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Main Header -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30 shadow-sm">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md grid grid-cols-12 items-center gap-gutter-md">
+        <!-- Brand Mark -->
+        <a href="../home/RigolStoreHome.html" class="col-span-6 lg:col-span-3 flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded bg-secondary flex items-center justify-center shrink-0 shadow-sm">
+            <span class="material-symbols-outlined text-on-secondary text-headline-md" aria-hidden="true">electric_bolt</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-primary tracking-tight leading-none">RIGOL</span>
+            <span class="font-label text-label-sm text-secondary uppercase tracking-wider">India Store</span>
+          </div>
+        </a>
+
+        <!-- Centered Search Bar -->
+        <div class="col-span-12 lg:col-span-6 order-3 lg:order-2">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="event.preventDefault();" class="flex items-center w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-xs focus-within:border-secondary focus-within:bg-surface transition-colors duration-state-change ease-state-change">
+            <input id="header-search" type="search" aria-label="Search RIGOL instruments" placeholder="Search oscilloscopes, DHO804, spectrum analyzers..." class="w-full bg-transparent border-none focus:ring-0 font-body text-body-md text-on-surface placeholder:text-outline p-0">
+            <button type="submit" aria-label="Submit search" class="inline-flex items-center justify-center text-secondary hover:text-primary p-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Account & Cart Controls -->
+        <div class="col-span-6 lg:col-span-3 order-2 lg:order-3 flex items-center justify-end gap-gutter-md">
+          <div class="hidden sm:flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-variant">
+            <a href="#login" class="hover:text-secondary transition-colors duration-state-change">Login</a>
+            <span class="text-outline-variant" aria-hidden="true">|</span>
+            <a href="#register" class="hover:text-secondary transition-colors duration-state-change">Register</a>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Wishlist" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Shopping cart" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span id="cart-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Sub-Navigation Bar -->
+      <nav aria-label="Store categories and pages" class="bg-surface-container-low border-t border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-lg">
+            <div class="relative">
+              <!-- COMPONENT: button-with-icon -->
+              <button id="category-menu-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-expanded="false" aria-controls="category-dropdown" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-secondary text-on-secondary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 shadow-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+                <span data-design-text-token="label-lg">SHOP BY CATEGORIES</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+
+              <!-- Dropdown Drawer -->
+              <div id="category-dropdown" class="hidden absolute left-0 mt-gutter-xs w-64 rounded-md bg-surface border border-secondary p-gutter-sm z-40 shadow-lg">
+                <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface">
+                  <li><a href="../catalog/RigolProductCatalog.html" class="block px-gutter-sm py-gutter-xs rounded-sm hover:bg-secondary-container hover:text-on-secondary-container">Oscilloscopes</a></li>
+                  <li><a href="../catalog/RigolProductCatalog.html" class="block px-gutter-sm py-gutter-xs rounded-sm hover:bg-secondary-container hover:text-on-secondary-container">Spectrum Analyzers</a></li>
+                  <li><a href="../catalog/RigolProductCatalog.html" class="block px-gutter-sm py-gutter-xs rounded-sm hover:bg-secondary-container hover:text-on-secondary-container">Waveform Generators</a></li>
+                  <li><a href="../catalog/RigolProductCatalog.html" class="block px-gutter-sm py-gutter-xs rounded-sm hover:bg-secondary-container hover:text-on-secondary-container">DC Power Supplies</a></li>
+                  <li><a href="../catalog/RigolProductCatalog.html" class="block px-gutter-sm py-gutter-xs rounded-sm hover:bg-secondary-container hover:text-on-secondary-container">Vector Network Analyzers</a></li>
+                  <li><a href="../catalog/RigolProductCatalog.html" class="block px-gutter-sm py-gutter-xs rounded-sm hover:bg-secondary-container hover:text-on-secondary-container">Digital Multimeters</a></li>
+                  <li><a href="../catalog/RigolProductCatalog.html" class="block px-gutter-sm py-gutter-xs rounded-sm hover:bg-secondary-container hover:text-on-secondary-container">DC Electronic Loads</a></li>
+                  <li><a href="../catalog/RigolProductCatalog.html" class="block px-gutter-sm py-gutter-xs rounded-sm hover:bg-secondary-container hover:text-on-secondary-container">Probes &amp; Accessories</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg font-label text-label-lg">
+              <a href="../home/RigolStoreHome.html" class="text-on-surface hover:text-secondary transition-colors duration-state-change">Home</a>
+              <a href="../catalog/RigolProductCatalog.html" class="text-secondary">Oscilloscopes</a>
+              <a href="../catalog/RigolProductCatalog.html" class="text-on-surface hover:text-secondary transition-colors duration-state-change">Spectrum Analyzers</a>
+              <a href="../catalog/RigolProductCatalog.html" class="text-on-surface hover:text-secondary transition-colors duration-state-change">Power Supplies</a>
+              <a href="../catalog/RigolProductCatalog.html" class="text-on-surface hover:text-secondary transition-colors duration-state-change">RF &amp; VNA</a>
+              <a href="#contact" class="text-on-surface hover:text-secondary transition-colors duration-state-change">Request Quote</a>
+            </div>
+          </div>
+
+          <span class="hidden xl:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary text-on-tertiary font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-sm">Authorized RIGOL India</span>
+          </span>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 4. Breadcrumb Bar -->
+      <div class="bg-surface-container-low border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+          <a href="../home/RigolStoreHome.html" class="hover:text-secondary">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../catalog/RigolProductCatalog.html" class="hover:text-secondary">Oscilloscopes</a>
+          <span aria-hidden="true">/</span>
+          <span id="breadcrumb-model" class="text-primary">DHO804 70MHz 12-Bit Digital Oscilloscope</span>
+        </div>
+      </div>
+
+      <!-- 5. Product Overview & Purchase Panel -->
+      <section class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left: Gallery -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <div class="relative rounded-lg border-2 border-outline-variant bg-surface-container-low p-gutter-xl flex items-center justify-center h-96 overflow-hidden">
+            <img id="main-product-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBWIC1L6xxACLAM-HH59-RskZIZQABWxWiC5phpxyxQhovLxzT-u3fDSSe3AOeGyNWe-4t_KyCBt6277J4FG9miX_ptLitFmZUXpDf8AIvbyCY2LTI_dZX_XoeR5OWJYaBebVE6RHWQvaIxAR_fi6eQbDuBrsp29J7vximRacz-aVyfV1AH0Wh5j_WWf8ObprOz-stp17ijSRDVQUR5WPJWdbIMo6MPXHfL5Qjv_nx3onO2NNX4pG-PfbEx" alt="RIGOL DHO804 70MHz 12-Bit Digital Oscilloscope" class="max-h-full object-contain">
+            <span class="absolute top-gutter-md left-gutter-md px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm">
+              BEST SELLER · 12-BIT
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-md">
+            <button type="button" onclick="swapGallery(&#39;../../images/prod_oscilloscope.jpg&#39;, this)" class="gallery-thumb rounded border-2 border-secondary bg-surface-container-low p-gutter-sm h-24 flex items-center justify-center overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWIC1L6xxACLAM-HH59-RskZIZQABWxWiC5phpxyxQhovLxzT-u3fDSSe3AOeGyNWe-4t_KyCBt6277J4FG9miX_ptLitFmZUXpDf8AIvbyCY2LTI_dZX_XoeR5OWJYaBebVE6RHWQvaIxAR_fi6eQbDuBrsp29J7vximRacz-aVyfV1AH0Wh5j_WWf8ObprOz-stp17ijSRDVQUR5WPJWdbIMo6MPXHfL5Qjv_nx3onO2NNX4pG-PfbEx" alt="Front view" class="max-h-full object-contain">
+            </button>
+            <button type="button" onclick="swapGallery(&#39;../../images/hero_rigol_lab.jpg&#39;, this)" class="gallery-thumb rounded border border-outline-variant bg-surface-container-low p-gutter-sm h-24 flex items-center justify-center overflow-hidden hover:border-secondary">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDT8AI5oeySZJxtXmAmyYVzFuk49fkSRtb6vUFdNjCdjRJHHqk6nJsbfmULwLZGHC6P56Qe4nzD9palhQz4z3UI8ylFhlBVYb3FIuMHgkbUXFo4s1C88hKbRgT29kWsqn9qj51mJ9j4KkpRb85q75_SFY6ddi45WQ91RpN2jmjL4W38QOvBCMwUrkInEa6dKosrKigVv0RbXFHSOKLIyv0SxyF_z4S8iWm-KsdevGabVoe4iK9oTin8" alt="Benchtop lab setup" class="w-full h-full object-cover rounded-sm">
+            </button>
+            <button type="button" onclick="swapGallery(&#39;../../images/prod_vna_probe.jpg&#39;, this)" class="gallery-thumb rounded border border-outline-variant bg-surface-container-low p-gutter-sm h-24 flex items-center justify-center overflow-hidden hover:border-secondary">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCcSKzzPAfy8KSb-pUkmnlI4BoP89t6RPVfHcEroS9isKAbV86d8A76oVstIJIgjvKc6VwiQETqWDm5BCnPELmSyYy3sS1mXawjcIJCwK82mAjzueUAk2ZahE3O6iDIB7vLtCBr77CI6ZXUifHSbKacK49Dnxgsw61A27AYUUJXDBbBCzwrzDCevp80WvpGlR6dbKy2odqK9sBGQb1Rrj714uA4sKpYnu7rWxlq9VgUfv2luQKZWUw2" alt="Included probes and accessories" class="max-h-full object-contain">
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Specs Summary, Variants & Purchase Actions -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span id="product-sku" class="font-mono text-mono-md text-primary">MODEL: DHO804</span>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">In Stock · Bangalore</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md text-tertiary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="tabular-nums">4.9 (38 Lab Reviews)</span>
+              </span>
+            </div>
+
+            <h1 id="product-title" class="font-display text-display-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+              DHO804 70MHz 12-Bit Digital Oscilloscope
+            </h1>
+
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              Ultra-compact high-resolution oscilloscope built on RIGOL&#39;s Centaur chipset with 12-bit vertical resolution, 4 analog channels, and USB-C PD portability.
+            </p>
+          </div>
+
+          <!-- Key Highlights -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-outline">Bandwidth</span>
+              <span id="spec-bw" class="font-title text-title-md text-primary tabular-nums">70 MHz</span>
+            </div>
+            <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-outline">Resolution</span>
+              <span class="font-title text-title-md text-primary tabular-nums">12-Bit</span>
+            </div>
+            <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-outline">Sample Rate</span>
+              <span class="font-title text-title-md text-primary tabular-nums">1.25 GSa/s</span>
+            </div>
+            <div class="rounded bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-outline">Channels</span>
+              <span class="font-title text-title-md text-primary tabular-nums">4 Analog</span>
+            </div>
+          </div>
+
+          <!-- Pricing & Configuration Box -->
+          <div class="rounded-md bg-secondary-container border-2 border-secondary p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+              <div class="flex items-baseline gap-gutter-sm">
+                <span id="display-price" class="font-display text-display-lg-mobile text-secondary tabular-nums">₹38,900</span>
+                <span class="font-body text-body-sm text-on-secondary-container">Incl. 18% GST Invoice</span>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary text-on-tertiary font-label text-label-sm">
+                Free Insured Shipping
+              </span>
+            </div>
+
+            <!-- Model / Bandwidth Variant -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-secondary-container uppercase">Select Bandwidth / Model</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <button type="button" onclick="selectVariant(&#39;DHO804&#39;, &#39;DHO804 70MHz 12-Bit Digital Oscilloscope&#39;, &#39;70 MHz&#39;, 38900, this)" class="variant-btn px-gutter-sm py-gutter-xs rounded border-2 border-secondary bg-surface text-on-surface font-label text-label-sm text-left">
+                  DHO804 · 70 MHz<br><span class="text-secondary tabular-nums">₹38,900</span>
+                </button>
+                <button type="button" onclick="selectVariant(&#39;DHO814&#39;, &#39;DHO814 100MHz 12-Bit Digital Oscilloscope&#39;, &#39;100 MHz&#39;, 49500, this)" class="variant-btn px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface text-on-surface font-label text-label-sm text-left hover:border-secondary">
+                  DHO814 · 100 MHz<br><span class="text-secondary tabular-nums">₹49,500</span>
+                </button>
+                <button type="button" onclick="selectVariant(&#39;DHO914S&#39;, &#39;DHO914S 125MHz 12-Bit MSO + AWG&#39;, &#39;125 MHz&#39;, 58400, this)" class="variant-btn px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface text-on-surface font-label text-label-sm text-left hover:border-secondary">
+                  DHO914S · 125 MHz<br><span class="text-secondary tabular-nums">₹58,400</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Calibration Option -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-secondary-container uppercase">Calibration Certificate</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <label class="flex items-center gap-gutter-sm rounded bg-surface border border-outline-variant px-gutter-sm py-gutter-xs cursor-pointer">
+                  <input type="radio" name="cal" value="0" checked onchange="updateCal(0)" class="text-secondary focus:ring-secondary">
+                  <span class="font-body text-body-sm text-on-surface">Factory Calibration (Included)</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm rounded bg-surface border border-outline-variant px-gutter-sm py-gutter-xs cursor-pointer">
+                  <input type="radio" name="cal" value="4500" onchange="updateCal(4500)" class="text-secondary focus:ring-secondary">
+                  <span class="font-body text-body-sm text-on-surface">NABL Traceable (+₹4,500)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Quantity & CTAs -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <div class="inline-flex items-center rounded border border-outline-variant bg-surface">
+                <button type="button" onclick="changeQty(-1)" aria-label="Decrease quantity" class="px-gutter-md py-gutter-sm text-on-surface hover:text-secondary font-title text-title-md">−</button>
+                <span id="qty-value" class="px-gutter-sm font-title text-title-md text-on-surface tabular-nums">1</span>
+                <button type="button" onclick="changeQty(1)" aria-label="Increase quantity" class="px-gutter-md py-gutter-sm text-on-surface hover:text-secondary font-title text-title-md">+</button>
+              </div>
+
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="addToCart()" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change shadow-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                <span data-design-text-token="label-lg">Add to Cart</span>
+              </button>
+
+              <a href="#contact" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                <span data-design-text-token="label-lg">Request Lab Quote</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Tabbed Specifications, Box Contents & Manuals -->
+      <section class="bg-surface-container-low border-y border-outline-variant py-section">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center gap-gutter-sm border-b border-outline-variant pb-gutter-sm" role="tablist">
+            <button type="button" role="tab" aria-selected="true" onclick="switchTab(&#39;specs&#39;, this)" class="tab-btn px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg">
+              Technical Specifications
+            </button>
+            <button type="button" role="tab" aria-selected="false" onclick="switchTab(&#39;box&#39;, this)" class="tab-btn px-gutter-lg py-gutter-sm rounded bg-surface border border-outline-variant text-on-surface font-label text-label-lg hover:border-secondary">
+              What&#39;s in the Box
+            </button>
+            <button type="button" role="tab" aria-selected="false" onclick="switchTab(&#39;docs&#39;, this)" class="tab-btn px-gutter-lg py-gutter-sm rounded bg-surface border border-outline-variant text-on-surface font-label text-label-lg hover:border-secondary">
+              Datasheets &amp; Firmware
+            </button>
+          </div>
+
+          <!-- Tab 1: Specs Table -->
+          <div id="tab-specs" class="bg-surface rounded-md border border-outline-variant overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <tbody class="divide-y divide-outline-variant font-body text-body-md">
+                <tr class="bg-surface-container-low">
+                  <th class="px-gutter-lg py-gutter-md font-label text-label-lg text-primary w-1/3">Analog Bandwidth</th>
+                  <td class="px-gutter-lg py-gutter-md text-on-surface tabular-nums">70 MHz (DHO804) / 100 MHz (DHO814)</td>
+                </tr>
+                <tr>
+                  <th class="px-gutter-lg py-gutter-md font-label text-label-lg text-primary">Vertical Resolution</th>
+                  <td class="px-gutter-lg py-gutter-md text-on-surface">12-bit hardware ADC (4096 quantization levels), up to 16-bit in High-Res mode</td>
+                </tr>
+                <tr class="bg-surface-container-low">
+                  <th class="px-gutter-lg py-gutter-md font-label text-label-lg text-primary">Max Real-Time Sample Rate</th>
+                  <td class="px-gutter-lg py-gutter-md text-on-surface tabular-nums">1.25 GSa/s (single channel) · 625 MSa/s (dual) · 312.5 MSa/s (4-ch)</td>
+                </tr>
+                <tr>
+                  <th class="px-gutter-lg py-gutter-md font-label text-label-lg text-primary">Memory Depth</th>
+                  <td class="px-gutter-lg py-gutter-md text-on-surface tabular-nums">25 Mpts standard across all channels</td>
+                </tr>
+                <tr class="bg-surface-container-low">
+                  <th class="px-gutter-lg py-gutter-md font-label text-label-lg text-primary">Waveform Capture Rate</th>
+                  <td class="px-gutter-lg py-gutter-md text-on-surface tabular-nums">1,000,000 wfms/s (UltraAcquire Mode)</td>
+                </tr>
+                <tr>
+                  <th class="px-gutter-lg py-gutter-md font-label text-label-lg text-primary">Display &amp; Connectivity</th>
+                  <td class="px-gutter-lg py-gutter-md text-on-surface">7-inch 1024×600 Capacitive Touch · USB-C PD Power, LAN, HDMI, USB Host</td>
+                </tr>
+                <tr class="bg-surface-container-low">
+                  <th class="px-gutter-lg py-gutter-md font-label text-label-lg text-primary">Warranty &amp; Support</th>
+                  <td class="px-gutter-lg py-gutter-md text-on-surface">3-Year Official RIGOL India Warranty (Bangalore Service Center)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tab 2: Box Contents -->
+          <div id="tab-box" class="hidden bg-surface rounded-md border border-outline-variant p-gutter-lg">
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md font-body text-body-md text-on-surface">
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-secondary" aria-hidden="true">check_circle</span><span>1× RIGOL DHO804 Main Unit</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-secondary" aria-hidden="true">check_circle</span><span>4× PVP3150 150MHz Passive Probes</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-secondary" aria-hidden="true">check_circle</span><span>1× USB-C PD Power Adapter (India Plug)</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-secondary" aria-hidden="true">check_circle</span><span>Factory Calibration Certificate &amp; Quick Guide</span></li>
+            </ul>
+          </div>
+
+          <!-- Tab 3: Docs -->
+          <div id="tab-docs" class="hidden bg-surface rounded-md border border-outline-variant p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-lg text-on-surface">DHO800 Series Technical Documentation</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Official datasheets, SCPI programming manuals, and latest firmware.</p>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <a href="#support" class="px-gutter-md py-gutter-xs rounded border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors">Datasheet (PDF)</a>
+              <a href="#support" class="px-gutter-md py-gutter-xs rounded border border-secondary text-secondary font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors">SCPI Programming Guide</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Related Instruments (4-column shelf) -->
+      <section class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-on-surface">Pair With Your Bench</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Compatible RIGOL power supplies, waveform generators, and probes.</p>
+          </div>
+          <a href="../catalog/RigolProductCatalog.html" class="font-label text-label-lg text-secondary hover:underline">Browse Full Catalog →</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-secondary transition-colors duration-state-change shadow-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="aspect-square w-full rounded-sm bg-surface-container-low flex items-center justify-center p-gutter-xs overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCyetqRGA5HAb7kOqxBQC2P2Y7hpKv0960_yVAAuHOTPR7y-MMWJIAnuD-a_Rtr8rnD_vQdAKxafJ6dboHiKEvvWtQGbSbyKTtF5A2xx4bCtYAHf2plPbT10T4GuX-LfmxjZKs_WV7DY-o_JPa_vtQbhnhCWmtR3A3J69r9oroA6dHm35r9T6KxK7WpmXB43sTaMEBwp2_zmedWmBc2MtYD-A8CmJyRswgv9IqgaDJ7EZY7_aBNIGyphRQ" alt="RIGOL DP832A" class="w-full h-full object-contain">
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">DP832A</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">DC Supply</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Triple · High-Res</p>
+              </header>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-secondary tabular-nums">₹46,500</span>
+              <button type="button" onclick="addToCart()" class="px-gutter-sm py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-sm hover:opacity-90">Add</button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-secondary transition-colors duration-state-change shadow-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="aspect-square w-full rounded-sm bg-surface-container-low flex items-center justify-center p-gutter-xs overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB20NHvSn6oa-FHq-7IwrpD3B9lDAri-l5-eFmIzOYOsubDSu2k4uifU7faTxftWUxidY71iBptqk99jTGiT90jdvWluLHoAq6wfn67JLFK21wzooLCP2JdRPL6qg7LPfLeu3UOGT5rMlHPhmVqBGXp9_lfW2KaU9vjcze8LZ2723NBZcwP2JV-yrOQDdLEWQVXFaA_qIovEjB3okOmcbr3IovrDcZckFli3O9ZojHuPiv_0k7t5jMSLhQa" alt="RIGOL DG1022Z" class="w-full h-full object-contain">
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">DG1022Z</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Waveform Gen</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">25 MHz · 2-Ch</p>
+              </header>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-secondary tabular-nums">₹29,800</span>
+              <button type="button" onclick="addToCart()" class="px-gutter-sm py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-sm hover:opacity-90">Add</button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-secondary transition-colors duration-state-change shadow-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="aspect-square w-full rounded-sm bg-surface-container-low flex items-center justify-center p-gutter-xs overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmGJagCKnomxqt0ciebMhxg1eS7wkJ_XMw24Dg9MaXKW-7_r8D0U-voAD-atFtfNCdTWpdGMcGJ0PetHohCqE8yuPf7-UcCvQiCfDiI5MlUC77tRQCLpttzIFIQw6tBbf3HspsdsPlE_lb2WUChB4q9OKAnUbNMC60tmWfesByMg-xWPlqdaigz4wsxysam6vfYXkGJMRCPWlerXj5fHDyU2PYnAjdGPoRy9oMsogwSqlTxUVaWAVF9g" alt="RIGOL DM3058E" class="w-full h-full object-contain">
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">DM3058E</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Multimeter</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">5.5-Digit · True-RMS</p>
+              </header>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-secondary tabular-nums">₹41,200</span>
+              <button type="button" onclick="addToCart()" class="px-gutter-sm py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-sm hover:opacity-90">Add</button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-secondary transition-colors duration-state-change shadow-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="aspect-square w-full rounded-sm bg-surface-container-low flex items-center justify-center p-gutter-xs overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCcSKzzPAfy8KSb-pUkmnlI4BoP89t6RPVfHcEroS9isKAbV86d8A76oVstIJIgjvKc6VwiQETqWDm5BCnPELmSyYy3sS1mXawjcIJCwK82mAjzueUAk2ZahE3O6iDIB7vLtCBr77CI6ZXUifHSbKacK49Dnxgsw61A27AYUUJXDBbBCzwrzDCevp80WvpGlR6dbKy2odqK9sBGQb1Rrj714uA4sKpYnu7rWxlq9VgUfv2luQKZWUw2" alt="RIGOL PVA8700" class="w-full h-full object-contain">
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">PVA8700</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Active Probe</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">7 GHz Differential</p>
+              </header>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-secondary tabular-nums">₹64,800</span>
+              <button type="button" onclick="addToCart()" class="px-gutter-sm py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-sm hover:opacity-90">Add</button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- 8. 3-Column Trust Badges Strip (shared shell) -->
+      <section class="bg-secondary-container border-y border-outline-variant py-gutter-xl">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-lg text-on-secondary-container">100% Authentic RIGOL</h3>
+              <p class="font-body text-body-sm text-on-secondary-container">Factory-calibrated instruments sourced directly with official 3-year India warranty.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_shipping</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-lg text-on-secondary-container">Fast Insured Delivery</h3>
+              <p class="font-body text-body-sm text-on-secondary-container">Quick, shock-protected dispatch from our Bangalore warehouse with GST tax invoice.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">payments</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-lg text-on-secondary-container">UPI / Cards / NEFT / PO</h3>
+              <p class="font-body text-body-sm text-on-secondary-container">Convenient payment options and institutional Purchase Orders for labs &amp; enterprises.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Structured Contact & Links Hub (shared shell) -->
+      <section id="contact" class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="bg-surface-container rounded-lg border border-outline-variant p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl shadow-sm">
+          <!-- Left: Contact Us -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface">Contact Us</h2>
+
+            <div class="bg-surface rounded-md border border-outline-variant p-gutter-md flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg text-secondary mt-0.5" aria-hidden="true">location_on</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-outline uppercase">Address</span>
+                <p class="font-body text-body-sm text-on-surface">
+                  RIGOL Technologies India<br>
+                  650/A, Anthill IQ Workspace, Kodigehalli Extension,<br>
+                  Bellary Road, Hebbal, Bangalore - 560092, India
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="bg-surface rounded-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs text-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                  <span class="font-label text-label-sm uppercase">Email</span>
+                </div>
+                <a href="mailto:info.in@rigol.com" class="font-body text-body-sm text-on-surface hover:text-secondary">info.in@rigol.com</a>
+              </div>
+
+              <div class="bg-surface rounded-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs text-secondary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+                  <span class="font-label text-label-sm uppercase">Phone</span>
+                </div>
+                <a href="tel:+918884000028" class="font-body text-body-sm text-secondary tabular-nums">+91-8884000028</a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="bg-surface rounded-md border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">chat</span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">WhatsApp Chat</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Get Technical Help</p>
+                  </div>
+                </div>
+                <a href="#support" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm hover:opacity-90">
+                  Chat on WhatsApp →
+                </a>
+              </div>
+
+              <div class="bg-secondary-container rounded-md border border-secondary p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">support_agent</span>
+                  <div>
+                    <p class="font-title text-title-md text-on-secondary-container">Need a Quote?</p>
+                    <p class="font-body text-body-sm text-on-secondary-container">Lab &amp; bulk pricing</p>
+                  </div>
+                </div>
+                <a href="#support" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm hover:opacity-90">
+                  Contact Support →
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 3 Pill-Link Columns -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-md text-on-surface">Shop</h3>
+              <ul class="flex flex-col gap-gutter-sm">
+                <li><a href="../catalog/RigolProductCatalog.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface border border-outline-variant font-label text-label-lg text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change"><span>All Instruments</span><span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">chevron_right</span></a></li>
+                <li><a href="../catalog/RigolProductCatalog.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface border border-outline-variant font-label text-label-lg text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change"><span>New Arrivals</span><span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">chevron_right</span></a></li>
+                <li><a href="../catalog/RigolProductCatalog.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface border border-outline-variant font-label text-label-lg text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change"><span>Best Sellers</span><span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">chevron_right</span></a></li>
+                <li><a href="#contact" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface border border-outline-variant font-label text-label-lg text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change"><span>Demo Request</span><span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">chevron_right</span></a></li>
+              </ul>
+            </div>
+
+            <div id="support" class="flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-md text-on-surface">Customer Service</h3>
+              <ul class="flex flex-col gap-gutter-sm">
+                <li><a href="#support" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface border border-outline-variant font-label text-label-lg text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change"><span>Warranty &amp; Care</span><span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">chevron_right</span></a></li>
+                <li><a href="#support" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface border border-outline-variant font-label text-label-lg text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change"><span>Calibration Service</span><span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">chevron_right</span></a></li>
+                <li><a href="#support" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface border border-outline-variant font-label text-label-lg text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change"><span>Shipping Policy</span><span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">chevron_right</span></a></li>
+                <li><a href="#support" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface border border-outline-variant font-label text-label-lg text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change"><span>Returns &amp; Refunds</span><span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">chevron_right</span></a></li>
+              </ul>
+            </div>
+
+            <div id="about" class="flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-md text-on-surface">Our Company</h3>
+              <ul class="flex flex-col gap-gutter-sm">
+                <li><a href="#about" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface border border-outline-variant font-label text-label-lg text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change"><span>About RIGOL</span><span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">chevron_right</span></a></li>
+                <li><a href="#contact" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface border border-outline-variant font-label text-label-lg text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change"><span>Contact Us</span><span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">chevron_right</span></a></li>
+                <li><a href="#tab-docs" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface border border-outline-variant font-label text-label-lg text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-state-change"><span>Manuals &amp; Firmware</span><span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">chevron_right</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 10. Dark Green Footer (#003740) -->
+    <footer class="bg-primary text-on-primary border-t-4 border-secondary">
+      <div class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-center">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded bg-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-on-secondary text-headline-md" aria-hidden="true">electric_bolt</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-primary">RIGOL India Store</span>
+            <span class="font-body text-body-sm text-primary-container">Enabling Technology Exploration</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-headline-md text-on-primary">Your Precision, Our Priority</h3>
+          <p class="font-body text-body-sm text-primary-container">
+            Authorized electronic test and measurement storefront delivering factory-calibrated RIGOL instruments across India with GST invoicing and local support.
+          </p>
+        </div>
+      </div>
+
+      <div class="border-t border-outline">
+        <div class="max-w-7xl mx-auto px-page-margin py-gutter-md text-center font-body text-body-sm text-primary-container">
+          © 2026 RIGOL India Store. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('category-menu-btn');
+      var menu = document.getElementById('category-dropdown');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          var isHidden = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      var basePrice = 38900;
+      var calFee = 0;
+      var qty = 1;
+
+      function renderPrice() {
+        var el = document.getElementById('display-price');
+        if (el) el.textContent = '₹' + ((basePrice + calFee) * qty).toLocaleString('en-IN');
+      }
+
+      window.selectVariant = function (sku, title, bw, price, el) {
+        basePrice = price;
+        document.getElementById('product-sku').textContent = 'MODEL: ' + sku;
+        document.getElementById('product-title').textContent = title;
+        document.getElementById('breadcrumb-model').textContent = title;
+        document.getElementById('spec-bw').textContent = bw;
+        document.querySelectorAll('.variant-btn').forEach(function (b) {
+          b.classList.remove('border-2', 'border-secondary');
+          b.classList.add('border', 'border-outline-variant');
+        });
+        if (el) {
+          el.classList.remove('border', 'border-outline-variant');
+          el.classList.add('border-2', 'border-secondary');
+        }
+        renderPrice();
+      };
+
+      window.updateCal = function (fee) {
+        calFee = fee;
+        renderPrice();
+      };
+
+      window.changeQty = function (delta) {
+        qty = Math.max(1, qty + delta);
+        document.getElementById('qty-value').textContent = String(qty);
+        renderPrice();
+      };
+
+      window.addToCart = function () {
+        var badge = document.getElementById('cart-count-badge');
+        if (!badge) return;
+        var span = badge.querySelector('span');
+        if (!span) return;
+        var current = parseInt(span.textContent, 10) || 0;
+        span.textContent = String(current + qty);
+      };
+
+      window.swapGallery = function (src, el) {
+        var mainImg = document.getElementById('main-product-img');
+        if (mainImg) mainImg.src = src;
+        document.querySelectorAll('.gallery-thumb').forEach(function (t) {
+          t.classList.remove('border-2', 'border-secondary');
+          t.classList.add('border', 'border-outline-variant');
+        });
+        if (el) {
+          el.classList.remove('border', 'border-outline-variant');
+          el.classList.add('border-2', 'border-secondary');
+        }
+      };
+
+      window.switchTab = function (tabId, el) {
+        ['specs', 'box', 'docs'].forEach(function (id) {
+          var panel = document.getElementById('tab-' + id);
+          if (panel) panel.classList.toggle('hidden', id !== tabId);
+        });
+        document.querySelectorAll('.tab-btn').forEach(function (b) {
+          b.classList.remove('bg-primary', 'text-on-primary');
+          b.classList.add('bg-surface', 'border', 'border-outline-variant', 'text-on-surface');
+          b.setAttribute('aria-selected', 'false');
+        });
+        if (el) {
+          el.classList.remove('bg-surface', 'border', 'border-outline-variant', 'text-on-surface');
+          el.classList.add('bg-primary', 'text-on-primary');
+          el.setAttribute('aria-selected', 'true');
+        }
+      };
+    })();
+  </script>
+
+
+</body></html>
