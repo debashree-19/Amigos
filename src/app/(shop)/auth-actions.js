@@ -49,7 +49,17 @@ export async function loginAction(_prev, formData) {
       values: { email: values.email },
     };
   }
-  const redirectTo = safeRedirectPath(formData.get("callbackUrl"));
+  const callbackUrl = formData.get("callbackUrl");
+  // With no page to return to, admins land on the dashboard and customers on their account.
+  let home = "/account";
+  if (!callbackUrl) {
+    await connectDB();
+    const user = await User.findOne({ email: parsed.data.email })
+      .select("role")
+      .lean();
+    if (user?.role === "admin") home = "/admin";
+  }
+  const redirectTo = safeRedirectPath(callbackUrl, home);
   const result = await signInWithCredentials(
     parsed.data.email,
     parsed.data.password,
