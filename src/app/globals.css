@@ -1,2 +1,104 @@
 @import "tailwindcss";
-@import "tailwindcss/base";
+
+/* Design tokens from design/rigol_india_store_design_system.md */
+@theme {
+  --color-brand-green: #003740;
+  --color-brand-orange: #b95118;
+  --color-brand-yellow: #eab308;
+  --color-primary: #003740;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #d5f6ff;
+  --color-on-primary-container: #001f25;
+  --color-secondary: #b95118;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #ffede7;
+  --color-on-secondary-container: #351000;
+  --color-tertiary: #eab308;
+  --color-on-tertiary: #251a00;
+  --color-tertiary-container: #ffefd3;
+  --color-on-tertiary-container: #251a00;
+  --color-surface: #ffffff;
+  --color-surface-dim: #ebf2f4;
+  --color-surface-container-low: #f7fdff;
+  --color-surface-container: #ebf2f4;
+  --color-surface-container-high: #dce4e6;
+  --color-on-surface: #151d1f;
+  --color-on-surface-variant: #40484a;
+  --color-outline: #586062;
+  --color-outline-variant: #c0c8ca;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+
+  --font-display: var(--font-afacad-flux), sans-serif;
+  --font-headline: var(--font-afacad-flux), sans-serif;
+  --font-title: var(--font-instrument-sans), sans-serif;
+  --font-body: var(--font-instrument-sans), sans-serif;
+  --font-label: var(--font-instrument-sans), sans-serif;
+  --font-mono: var(--font-source-code-pro), monospace;
+
+  --text-display-lg: 44px;
+  --text-display-lg--line-height: 50px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 34px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--font-weight: 600;
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 24px;
+  --text-title-lg--font-weight: 600;
+  --text-title-md: 15px;
+  --text-title-md--line-height: 20px;
+  --text-title-md--font-weight: 600;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.2px;
+  --text-label-lg--font-weight: 600;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 600;
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--font-weight: 600;
+
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  --default-transition-duration: 120ms;
+  --ease-state-change: ease-out;
+}
+
+/* Material Symbols (loaded in the root layout) */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
