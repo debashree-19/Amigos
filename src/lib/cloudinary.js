@@ -53,6 +53,21 @@ export async function uploadImageBuffer(buffer, fileName, folder) {
   return { url: data.secure_url, publicId: data.public_id };
 }
 
+// Public ids of our own Cloudinary images in a piece of HTML, e.g.
+// ".../image/upload/v123/amigos/articles/abc.jpg" -> "amigos/articles/abc".
+export function publicIdsInHtml(html) {
+  const base = `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/image/upload/`;
+  const ids = [];
+  for (const [, src] of String(html ?? "").matchAll(
+    /<img[^>]+src="([^"]+)"/g,
+  )) {
+    if (!src.startsWith(base)) continue;
+    const path = src.slice(base.length).replace(/^v\d+\//, "");
+    ids.push(path.replace(/\.[a-z0-9]+$/i, ""));
+  }
+  return ids;
+}
+
 // Delete images by public id. Errors are logged, not thrown: a leftover image
 // must never stop a product or category from being saved or deleted.
 export async function destroyImages(publicIds) {
