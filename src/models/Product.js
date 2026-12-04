@@ -37,6 +37,8 @@ const ProductSchema = new Schema(
     specs: { type: Map, of: Schema.Types.Mixed, default: {} }, // keyed by Category.specFields[].key
     extraSpecs: [{ _id: false, label: String, value: String }],
     images: [ImageSchema],
+    // Images used inside the description (copied with it), kept so they are deleted with the product.
+    contentImages: [ImageSchema],
     variants: [VariantSchema],
 
     isEnabled: { type: Boolean, default: false, index: true },

@@ -3,6 +3,8 @@ import { connectDB, isDbConfigured } from "@/lib/db";
 import Category from "@/models/Category";
 
 export const CATEGORIES_TAG = "categories";
+// Product listings and pages are cached under this tag (Phase 4); admin product changes expire it.
+export const PRODUCTS_TAG = "products";
 
 // First- and second-level categories for the navbar Products dropdown and the
 // Shop by Categories mega-menu. Cached until an admin change calls updateTag(CATEGORIES_TAG).

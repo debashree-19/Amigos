@@ -30,3 +30,14 @@ export function parseJson(value) {
     return undefined;
   }
 }
+
+// zod issues keyed by their full path, e.g. { "variants.2.price": "…" },
+// for forms with repeated rows. The first message for each path wins.
+export function pathErrors(zodError) {
+  const out = {};
+  for (const issue of zodError.issues) {
+    const key = issue.path.join(".") || "form";
+    if (!out[key]) out[key] = issue.message;
+  }
+  return out;
+}

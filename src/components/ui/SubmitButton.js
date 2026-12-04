@@ -7,8 +7,11 @@ export default function SubmitButton({
   children,
   pendingText,
   className = "",
+  pending: pendingProp,
 }) {
-  const { pending } = useFormStatus();
+  // Forms submitted through onSubmit pass `pending`; others use the form status.
+  const status = useFormStatus();
+  const pending = pendingProp ?? status.pending;
   return (
     <button
       type="submit"

@@ -39,6 +39,20 @@ export function createUploadSignature(folder) {
   };
 }
 
+// Upload an image from the server (used by the content import). Same size and
+// format rules as browser uploads. Returns { url, publicId }.
+export async function uploadImageBuffer(buffer, fileName, folder) {
+  const { uploadUrl, ...params } = createUploadSignature(folder);
+  const body = new FormData();
+  body.append("file", new Blob([buffer]), fileName);
+  for (const [k, v] of Object.entries(params)) body.append(k, String(v));
+  const res = await fetch(uploadUrl, { method: "POST", body });
+  const data = await res.json();
+  if (!res.ok)
+    throw new Error(data.error?.message ?? `Upload failed (${res.status})`);
+  return { url: data.secure_url, publicId: data.public_id };
+}
+
 // Delete images by public id. Errors are logged, not thrown: a leftover image
 // must never stop a product or category from being saved or deleted.
 export async function destroyImages(publicIds) {

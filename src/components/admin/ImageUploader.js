@@ -1,12 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { getUploadSignature } from "@/app/admin/upload-actions";
 import Icon from "@/components/ui/Icon";
 import { imageUrl } from "@/lib/image-url";
-
-const MAX_BYTES = 10 * 1024 * 1024; // Cloudinary free plan limit per image
-const ACCEPT = "image/jpeg,image/png,image/webp,image/avif";
+import { IMAGE_ACCEPT, uploadImage } from "./upload-image";
 
 // Uploads one image straight from the browser to Cloudinary (signed by the
 // server) and keeps { url, publicId } as JSON in a hidden input named `name`.
@@ -24,24 +21,9 @@ export default function ImageUploader({
 
   async function upload(file) {
     setUploadError("");
-    if (!ACCEPT.split(",").includes(file.type)) {
-      setUploadError("Use a JPG, PNG, WebP or AVIF image.");
-      return;
-    }
-    if (file.size > MAX_BYTES) {
-      setUploadError("Image is larger than 10 MB.");
-      return;
-    }
     setBusy(true);
     try {
-      const { uploadUrl, ...params } = await getUploadSignature(folder);
-      const body = new FormData();
-      body.append("file", file);
-      for (const [k, v] of Object.entries(params)) body.append(k, v);
-      const res = await fetch(uploadUrl, { method: "POST", body });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message ?? "Upload failed");
-      setImage({ url: data.secure_url, publicId: data.public_id });
+      setImage(await uploadImage(file, folder));
     } catch (err) {
       setUploadError(err.message || "Upload failed. Please try again.");
     } finally {
@@ -98,7 +80,7 @@ export default function ImageUploader({
         <input
           ref={input}
           type="file"
-          accept={ACCEPT}
+          accept={IMAGE_ACCEPT}
           className="hidden"
           onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])}
         />

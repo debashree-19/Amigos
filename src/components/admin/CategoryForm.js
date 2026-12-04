@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useState } from "react";
 import FormAlert from "@/components/shop/FormAlert";
 import Icon from "@/components/ui/Icon";
 import SubmitButton from "@/components/ui/SubmitButton";
 import TextField from "@/components/ui/TextField";
 import ImageUploader from "./ImageUploader";
 import { Card } from "./ui";
+import { useFormAction } from "./useFormAction";
 
 const inputClass =
   "w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface outline-none focus:border-secondary";
@@ -28,7 +29,7 @@ export default function CategoryForm({
   initial,
   submitLabel,
 }) {
-  const [state, formAction] = useActionState(action, null);
+  const [state, onSubmit, pending] = useFormAction(action);
   const v = state?.values ?? initial;
   const errors = state?.errors ?? {};
   const [specs, setSpecs] = useState(initial.specFields);
@@ -43,7 +44,7 @@ export default function CategoryForm({
     });
 
   return (
-    <form action={formAction} className="flex flex-col gap-gutter-lg">
+    <form onSubmit={onSubmit} className="flex flex-col gap-gutter-lg">
       <FormAlert message={state?.message} />
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-gutter-lg">
@@ -283,7 +284,11 @@ export default function CategoryForm({
       </Card>
 
       <div className="flex items-center gap-gutter-md">
-        <SubmitButton pendingText="Saving…" className="uppercase tracking-wide">
+        <SubmitButton
+          pending={pending}
+          pendingText="Saving…"
+          className="uppercase tracking-wide"
+        >
           {submitLabel}
         </SubmitButton>
         <Link

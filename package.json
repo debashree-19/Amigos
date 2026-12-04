@@ -10,15 +10,18 @@
     "lint": "biome check",
     "format": "biome format --write",
     "import:catalog": "node --env-file=.env.local scripts/import-catalog.mjs",
-    "create-admin": "node --env-file=.env.local scripts/create-admin.mjs"
+    "create-admin": "node --env-file=.env.local scripts/create-admin.mjs",
+    "import:content": "node --env-file=.env.local scripts/import-content.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "cheerio": "^1.2.0",
     "mongoose": "^9.13.2",
     "next": "16.4.6",
     "next-auth": "5.0.0-beta.32",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "sanitize-html": "^2.18.2",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
     "zod": "^4.6.7"
   },
