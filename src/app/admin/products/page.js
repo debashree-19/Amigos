@@ -148,7 +148,7 @@ async function ProductTable({ searchParams }) {
             level: c.level,
             ancestors: c.ancestors,
           }))}
-          className={selectClass}
+          className={`${selectClass} max-w-56`}
         />
         <select
           name="brand"

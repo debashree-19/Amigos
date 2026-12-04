@@ -150,12 +150,18 @@ export async function saveProduct(id, _prev, formData) {
   const existing = id ? await Product.findById(id) : null;
   if (id && !existing) return fail({}, "This product no longer exists.");
 
-  const [brand, category] = await Promise.all([
+  const [brand, category, hasSubcategories] = await Promise.all([
     Brand.exists({ _id: data.brand }),
     Category.findById(data.category).select("ancestors").lean(),
+    Category.exists({ parent: data.category }),
   ]);
   if (!brand) return fail({ brand: "Choose a brand" });
   if (!category) return fail({ category: "Choose a category" });
+  // Products go in the last level, so every filter level can find them.
+  if (hasSubcategories)
+    return fail({
+      category: "This category has subcategories. Choose one in the next box.",
+    });
 
   // Spec values: only the category's fields, numbers stored as numbers.
   const option = (await getCategoryOptions()).find(

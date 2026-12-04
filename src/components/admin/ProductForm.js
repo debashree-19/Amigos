@@ -6,6 +6,7 @@ import FormAlert from "@/components/shop/FormAlert";
 import Icon from "@/components/ui/Icon";
 import SubmitButton from "@/components/ui/SubmitButton";
 import TextField from "@/components/ui/TextField";
+import CategoryCascade from "./CategoryCascade";
 import ProductImages from "./ProductImages";
 import { Card } from "./ui";
 import { useFormAction } from "./useFormAction";
@@ -125,28 +126,23 @@ export default function ProductForm({
               </select>
               <FieldError message={errors.brand} />
             </div>
-            <div className="flex flex-col gap-gutter-xs">
-              <Label htmlFor="field-category">Category</Label>
-              <select
-                id="field-category"
-                name="category"
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                required
-                className={`${inputClass} ${errors.category ? "border-error" : ""}`}
-              >
-                <option value="">Choose a category</option>
-                {categories.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {"  ".repeat((c.level - 1) * 2)}
-                    {c.name}
-                    {c.isActive ? "" : " (hidden)"}
-                  </option>
-                ))}
-              </select>
-              <FieldError message={errors.category} />
-            </div>
           </div>
+          <fieldset className="flex flex-col gap-gutter-xs">
+            <legend className="font-label text-label-lg text-on-surface mb-gutter-xs">
+              Category
+            </legend>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <CategoryCascade
+                name="category"
+                defaultValue={initial.category}
+                categories={categories}
+                picking
+                onChange={setCategory}
+                className={`${inputClass} ${errors.category ? "border-error" : ""}`}
+              />
+            </div>
+            <FieldError message={errors.category} />
+          </fieldset>
           <div className="flex flex-col gap-gutter-xs">
             <Label htmlFor="field-shortDescription">Short Description</Label>
             <textarea
