@@ -6,6 +6,7 @@ import Icon from "@/components/ui/Icon";
 import { requireAdmin } from "@/lib/auth-guards";
 import { connectDB } from "@/lib/db";
 import { formatDate, formatInr } from "@/lib/format";
+import { PAID_STATUSES, STATUS_INFO } from "@/lib/order-status";
 import Category from "@/models/Category";
 import Order from "@/models/Order";
 import Product from "@/models/Product";
@@ -13,7 +14,6 @@ import User from "@/models/User";
 
 export const metadata = { title: "Dashboard" };
 
-const PAID_STATUSES = ["paid", "processing", "shipped", "delivered"];
 const LOW_STOCK = 2;
 
 export default function AdminDashboard() {
@@ -174,21 +174,20 @@ async function Dashboard() {
                   {recentOrders.map((o) => (
                     <tr key={String(o._id)} className={table.tr}>
                       <td className={`${table.td} font-mono text-mono-md`}>
-                        {o.orderNumber}
+                        <Link
+                          href={`/admin/orders/${o._id}`}
+                          className="text-primary hover:text-secondary"
+                        >
+                          {o.orderNumber}
+                        </Link>
                       </td>
                       <td className={table.td}>{o.email}</td>
                       <td className={table.td}>
                         {formatInr(o.amounts?.total)}
                       </td>
                       <td className={table.td}>
-                        <Badge
-                          tone={
-                            PAID_STATUSES.includes(o.status)
-                              ? "success"
-                              : "neutral"
-                          }
-                        >
-                          {o.status.replace("_", " ")}
+                        <Badge tone={STATUS_INFO[o.status].tone}>
+                          {STATUS_INFO[o.status].label}
                         </Badge>
                       </td>
                       <td className={table.td}>{formatDate(o.createdAt)}</td>
