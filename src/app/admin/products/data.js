@@ -36,6 +36,13 @@ export async function getCategoryOptions() {
 }
 
 export async function getBrandOptions() {
-  const brands = await Brand.find().sort({ name: 1 }).select("name").lean();
-  return brands.map((b) => ({ id: String(b._id), name: b.name }));
+  const brands = await Brand.find()
+    .sort({ name: 1 })
+    .select("name isActive")
+    .lean();
+  return brands.map((b) => ({
+    id: String(b._id),
+    name: b.name,
+    isActive: b.isActive !== false,
+  }));
 }

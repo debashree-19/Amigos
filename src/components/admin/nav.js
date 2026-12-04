@@ -1,5 +1,5 @@
 // Admin sidebar. Same tabs as the reference design, minus Banners,
-// plus Coupons, Learning Center and Pages from the plan.
+// plus Brands, Coupons, Learning Center and Pages from the plan.
 export const ADMIN_NAV = [
   { label: "Dashboard", icon: "dashboard", href: "/admin", exact: true },
   {
@@ -19,6 +19,15 @@ export const ADMIN_NAV = [
       { label: "Product List", href: "/admin/products" },
       { label: "Add Product", href: "/admin/products/new" },
       { label: "Bulk Price & Stock", href: "/admin/products/bulk" },
+    ],
+  },
+  {
+    label: "Brands",
+    icon: "verified",
+    base: "/admin/brands",
+    children: [
+      { label: "Brand List", href: "/admin/brands" },
+      { label: "Add Brand", href: "/admin/brands/new" },
     ],
   },
   {

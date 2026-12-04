@@ -114,11 +114,14 @@ export default function ProductForm({
                 className={`${inputClass} ${errors.brand ? "border-error" : ""}`}
               >
                 <option value="">Choose a brand</option>
-                {brands.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.name}
-                  </option>
-                ))}
+                {brands
+                  .filter((b) => b.isActive || b.id === initial.brand)
+                  .map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name}
+                      {b.isActive ? "" : " (switched off)"}
+                    </option>
+                  ))}
               </select>
               <FieldError message={errors.brand} />
             </div>

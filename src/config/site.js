@@ -7,7 +7,6 @@ export const site = {
   tagline: "Test & Measurement Instruments",
   description:
     "Distributor of RIGOL, HIOKI and OWON test and measurement instruments. Based in Ambala, Haryana since 2022.",
-  brands: ["RIGOL", "HIOKI", "OWON"],
   address: {
     line1: "Building No. 527, Shakti Nagar",
     city: "Ambala City",

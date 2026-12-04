@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import AdminLoading from "@/app/admin/loading";
 import BulkBar, { SelectAll } from "@/components/admin/BulkBar";
+import CategoryCascade from "@/components/admin/CategoryCascade";
 import Pagination from "@/components/admin/Pagination";
 import RowAction from "@/components/admin/RowAction";
 import {
@@ -106,6 +107,7 @@ async function ProductTable({ searchParams }) {
     .lean();
 
   const brandName = new Map(brands.map((b) => [b.id, b.name]));
+  const brandsOff = new Set(brands.filter((b) => !b.isActive).map((b) => b.id));
   const catById = new Map(categories.map((c) => [c.id, c]));
   const hiddenCats = new Set(
     categories.filter((c) => !c.isActive).map((c) => c.id),
@@ -137,20 +139,17 @@ async function ProductTable({ searchParams }) {
             className="w-full rounded border border-outline-variant bg-surface pl-gutter-xl pr-gutter-md py-gutter-sm font-body text-body-md outline-none focus:border-secondary"
           />
         </div>
-        <select
+        <CategoryCascade
           name="category"
           defaultValue={filters.category}
-          aria-label="Category"
-          className={`${selectClass} max-w-64`}
-        >
-          <option value="">All categories</option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {"  ".repeat((c.level - 1) * 2)}
-              {c.name}
-            </option>
-          ))}
-        </select>
+          categories={categories.map((c) => ({
+            id: c.id,
+            name: c.name,
+            level: c.level,
+            ancestors: c.ancestors,
+          }))}
+          className={selectClass}
+        />
         <select
           name="brand"
           defaultValue={filters.brand}
@@ -242,7 +241,9 @@ async function ProductTable({ searchParams }) {
                   ? "no priced model"
                   : p.categoryTrail.some((c) => hiddenCats.has(String(c)))
                     ? "category hidden"
-                    : null;
+                    : brandsOff.has(String(p.brand))
+                      ? "brand switched off"
+                      : null;
               const editHref = `/admin/products/${id}/edit${back ? `?back=${encodeURIComponent(back)}` : ""}`;
               return (
                 <tr key={id} className={table.tr}>
@@ -291,8 +292,11 @@ async function ProductTable({ searchParams }) {
                   <td className={table.td}>
                     {brandName.get(String(p.brand)) ?? "—"}
                   </td>
-                  <td className={`${table.td} text-body-sm`}>
-                    {catById.get(String(p.category))?.name ?? "—"}
+                  <td className={`${table.td} min-w-48 text-body-sm`}>
+                    {p.categoryTrail
+                      .map((c) => catById.get(String(c))?.name)
+                      .filter(Boolean)
+                      .join(" › ") || "—"}
                   </td>
                   <td className={`${table.td} whitespace-nowrap`}>
                     {p.minPrice == null

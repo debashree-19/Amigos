@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import Icon from "@/components/ui/Icon";
 import { site } from "@/config/site";
-import { getNavCategories } from "@/lib/catalog";
+import { getActiveBrandNames, getNavCategories } from "@/lib/catalog";
 import CategoryMegaMenu from "./CategoryMegaMenu";
 import HeaderAccount, {
   LoggedOutLinks,
@@ -18,7 +18,10 @@ const iconButton =
   "relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface text-on-surface hover:border-secondary hover:text-secondary transition-colors";
 
 export default async function Header() {
-  const categories = await getNavCategories();
+  const [categories, brands] = await Promise.all([
+    getNavCategories(),
+    getActiveBrandNames(),
+  ]);
   const freeShipping = site.freeShippingThresholdInr > 0;
 
   return (
@@ -88,10 +91,12 @@ export default async function Header() {
               <CategoryMegaMenu categories={categories} />
               <MainNav categories={categories} />
             </div>
-            <span className="hidden xl:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary text-on-tertiary font-label text-label-sm">
-              <Icon name="verified" className="text-body-md" />
-              Distributor of {site.brands.join(" · ")}
-            </span>
+            {brands.length > 0 && (
+              <span className="hidden xl:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary text-on-tertiary font-label text-label-sm">
+                <Icon name="verified" className="text-body-md" />
+                Distributor of {brands.join(" · ")}
+              </span>
+            )}
           </div>
         </nav>
       </header>

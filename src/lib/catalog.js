@@ -1,8 +1,10 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { connectDB, isDbConfigured } from "@/lib/db";
+import Brand from "@/models/Brand";
 import Category from "@/models/Category";
 
 export const CATEGORIES_TAG = "categories";
+export const BRANDS_TAG = "brands";
 // Product listings and pages are cached under this tag (Phase 4); admin product changes expire it.
 export const PRODUCTS_TAG = "products";
 // Blog and Learning Center pages (Phase 6) are cached under this tag.
@@ -48,4 +50,19 @@ export async function getNavCategories() {
     });
   }
   return top;
+}
+
+// Names of the brands switched on in the admin, for "Distributor of …" text.
+export async function getActiveBrandNames() {
+  "use cache";
+  cacheLife("max");
+  cacheTag(BRANDS_TAG);
+
+  if (!isDbConfigured()) return [];
+  await connectDB();
+  const brands = await Brand.find({ isActive: true })
+    .sort({ name: 1 })
+    .select("name")
+    .lean();
+  return brands.map((b) => b.name);
 }
