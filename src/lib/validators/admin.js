@@ -41,3 +41,13 @@ export function pathErrors(zodError) {
   }
   return out;
 }
+
+// When the Slug box was left empty, the slug was made from the name, so a slug
+// error under the empty box says which slug that was.
+export function slugMadeFromName(errors, typedSlug, madeSlug) {
+  if (typedSlug || !errors.slug || !madeSlug) return errors;
+  return {
+    ...errors,
+    slug: `${errors.slug.replace(/\.$/, "")} ("${madeSlug}", made from the name). Enter a different slug.`,
+  };
+}

@@ -9,7 +9,13 @@ import { destroyImages, publicIdsInHtml } from "@/lib/cloudinary";
 import { connectDB } from "@/lib/db";
 import { sanitizeDescription } from "@/lib/sanitize-description";
 import { slugify } from "@/lib/slugify";
-import { imageField, objectId, parseJson, slug } from "@/lib/validators/admin";
+import {
+  imageField,
+  objectId,
+  parseJson,
+  slug,
+  slugMadeFromName,
+} from "@/lib/validators/admin";
 import { fieldErrors } from "@/lib/validators/auth";
 import Blog from "@/models/Blog";
 import { SECTIONS } from "./sections";
@@ -47,10 +53,12 @@ export async function saveArticle(section, id, _prev, formData) {
     content: String(formData.get("content") ?? ""),
     status: formData.get("status") === "published" ? "published" : "draft",
   };
+  const typedSlug = String(formData.get("slug") ?? "").trim();
   const fail = (errors, message = "Please fix the highlighted fields.") => ({
-    errors,
+    errors: slugMadeFromName(errors, typedSlug, values.slug),
     message,
-    values,
+    // An empty Slug box stays empty, so a corrected title still sets the slug.
+    values: { ...values, slug: typedSlug },
   });
 
   const parsed = ArticleInput.safeParse(values);

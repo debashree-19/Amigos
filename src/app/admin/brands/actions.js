@@ -8,7 +8,13 @@ import { BRANDS_TAG, PRODUCTS_TAG } from "@/lib/catalog";
 import { destroyImages } from "@/lib/cloudinary";
 import { connectDB } from "@/lib/db";
 import { slugify } from "@/lib/slugify";
-import { imageField, objectId, parseJson, slug } from "@/lib/validators/admin";
+import {
+  imageField,
+  objectId,
+  parseJson,
+  slug,
+  slugMadeFromName,
+} from "@/lib/validators/admin";
 import { fieldErrors } from "@/lib/validators/auth";
 import Brand from "@/models/Brand";
 import Coupon from "@/models/Coupon";
@@ -41,7 +47,7 @@ export async function saveBrand(id, _prev, formData) {
   };
   // An empty Slug box stays empty after an error, so a corrected name still sets it.
   const fail = (errors, message) => ({
-    errors,
+    errors: slugMadeFromName(errors, typedSlug, values.slug),
     message,
     values: { ...values, slug: typedSlug },
   });
@@ -68,11 +74,7 @@ export async function saveBrand(id, _prev, formData) {
   ]);
   if (sameName) return fail({ name: "Another brand already has this name" });
   if (sameSlug) {
-    return fail({
-      slug: typedSlug
-        ? "Another brand already uses this slug"
-        : `The slug made from this name ("${data.slug}") is taken. Enter a different slug.`,
-    });
+    return fail({ slug: "Another brand already uses this slug" });
   }
 
   const oldLogo = existing?.logo?.publicId;

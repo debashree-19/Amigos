@@ -8,7 +8,13 @@ import { CATEGORIES_TAG } from "@/lib/catalog";
 import { destroyImages } from "@/lib/cloudinary";
 import { connectDB } from "@/lib/db";
 import { slugify } from "@/lib/slugify";
-import { imageField, objectId, parseJson, slug } from "@/lib/validators/admin";
+import {
+  imageField,
+  objectId,
+  parseJson,
+  slug,
+  slugMadeFromName,
+} from "@/lib/validators/admin";
 import { fieldErrors } from "@/lib/validators/auth";
 import Category from "@/models/Category";
 import Coupon from "@/models/Coupon";
@@ -72,10 +78,12 @@ function readForm(formData) {
 export async function saveCategory(id, _prev, formData) {
   await requireAdmin();
   const values = readForm(formData);
+  const typedSlug = String(formData.get("slug") ?? "").trim();
   const fail = (errors, message) => ({
-    errors,
+    errors: slugMadeFromName(errors, typedSlug, values.slug),
     message,
-    values: { ...values, sortOrder: String(values.sortOrder) },
+    // An empty Slug box stays empty, so a corrected name still sets the slug.
+    values: { ...values, slug: typedSlug, sortOrder: String(values.sortOrder) },
   });
 
   const parsed = CategoryInput.safeParse(values);

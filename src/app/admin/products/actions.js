@@ -16,6 +16,7 @@ import {
   parseJson,
   pathErrors,
   slug,
+  slugMadeFromName,
 } from "@/lib/validators/admin";
 import Brand from "@/models/Brand";
 import Category from "@/models/Category";
@@ -127,10 +128,12 @@ function listUrl(back) {
 export async function saveProduct(id, _prev, formData) {
   await requireAdmin();
   const values = readForm(formData);
+  const typedSlug = String(formData.get("slug") ?? "").trim();
   const fail = (errors, message = "Please fix the highlighted fields.") => ({
-    errors,
+    errors: slugMadeFromName(errors, typedSlug, values.slug),
     message,
-    values,
+    // An empty Slug box stays empty, so a corrected name still sets the slug.
+    values: { ...values, slug: typedSlug },
   });
 
   const parsed = ProductInput.safeParse(values);
