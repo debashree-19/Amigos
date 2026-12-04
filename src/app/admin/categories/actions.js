@@ -11,6 +11,7 @@ import { slugify } from "@/lib/slugify";
 import { imageField, objectId, parseJson, slug } from "@/lib/validators/admin";
 import { fieldErrors } from "@/lib/validators/auth";
 import Category from "@/models/Category";
+import Coupon from "@/models/Coupon";
 import Product from "@/models/Product";
 
 const MAX_LEVEL = 3;
@@ -247,6 +248,7 @@ export async function deleteCategory(id) {
   }
 
   await cat.deleteOne();
+  await Coupon.updateMany({ categories: id }, { $pull: { categories: id } });
   if (cat.image?.publicId) await destroyImages([cat.image.publicId]);
   updateTag(CATEGORIES_TAG);
   refresh();
