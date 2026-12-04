@@ -7,6 +7,8 @@ export const CATEGORIES_TAG = "categories";
 export const PRODUCTS_TAG = "products";
 // Blog and Learning Center pages (Phase 6) are cached under this tag.
 export const ARTICLES_TAG = "articles";
+// About, Contact and Chamber pages (Phase 6) are cached under this tag.
+export const PAGES_TAG = "pages";
 
 // First- and second-level categories for the navbar Products dropdown and the
 // Shop by Categories mega-menu. Cached until an admin change calls updateTag(CATEGORIES_TAG).

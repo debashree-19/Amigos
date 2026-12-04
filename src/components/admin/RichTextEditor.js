@@ -132,7 +132,7 @@ export default function RichTextEditor({
         type="file"
         accept={IMAGE_ACCEPT}
         className="hidden"
-        aria-label="Upload an image into the article"
+        aria-label="Upload an image into the text"
         onChange={(e) => e.target.files?.[0] && addImage(e.target.files[0])}
       />
       <div
