@@ -107,6 +107,9 @@ export default async function Footer() {
       <div className="border-t border-outline">
         <div className="max-w-7xl mx-auto px-page-margin py-gutter-md text-center font-body text-body-sm text-primary-container">
           © {new Date().getFullYear()} {site.legalName}. All rights reserved.
+          {site.gstin && (
+            <span className="block sm:inline"> · GSTIN {site.gstin}</span>
+          )}
         </div>
       </div>
     </footer>

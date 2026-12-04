@@ -1,23 +1,23 @@
 // Business details shown across the store.
-// TODO(Amigos): fill in the empty values and confirm the legal name before launch.
+// TODO(Amigos): fill in the empty values before launch.
 // Empty values are hidden in the UI rather than shown as placeholders.
 export const site = {
   name: "Amigos",
-  legalName: "Amigos Global Solutions Pvt Ltd",
+  legalName: "Amigos Global Solutions Private Limited",
   tagline: "Test & Measurement Instruments",
   description:
     "Distributor of RIGOL, HIOKI and OWON test and measurement instruments. Based in Ambala, Haryana since 2022.",
   brands: ["RIGOL", "HIOKI", "OWON"],
   address: {
-    line1: "",
-    city: "Ambala",
+    line1: "Building No. 527, Shakti Nagar",
+    city: "Ambala City",
     state: "Haryana",
-    pincode: "",
+    pincode: "134003",
     country: "India",
   },
   phone: "",
   email: "",
   whatsapp: "",
-  gstin: "",
+  gstin: "06ABECA5424C1Z6", // 06 = Haryana: CGST+SGST for Haryana buyers, IGST otherwise
   freeShippingThresholdInr: 0,
 };

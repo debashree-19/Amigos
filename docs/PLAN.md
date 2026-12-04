@@ -32,7 +32,7 @@ Assumptions to confirm during build:
 
 1. **Rebranding.** All "RIGOL India Store" text, RIGOL's Bangalore address and contacts in the designs become Amigos branding and Amigos details. The site must not present itself as RIGOL. Brand logos are used only if Amigos is authorised to use them.
 2. **Admin look.** The admin keeps the screenshot layout but uses the Amigos design tokens, not the green and cream of the reference project.
-3. **Legal entity.** The brief says both "Pvt Ltd" and "Sole Proprietorship". The correct one is needed for invoices, legal pages and Razorpay KYC.
+3. **Legal entity.** Confirmed: Amigos Global Solutions Private Limited, Building No. 527, Shakti Nagar, Ambala City 134003, Haryana; GSTIN 06ABECA5424C1Z6. Kept in `src/config/site.js`.
 4. **Obsolete products** are imported as disabled.
 
 ## Navigation
@@ -256,7 +256,7 @@ Each phase is one reviewable step: I build it, you check it on `localhost`, then
 ## What you'll need to provide
 
 - **Accounts:** MongoDB Atlas, Cloudinary, Razorpay (test keys now, KYC for live), an email provider (Resend or SMTP) and a domain.
-- **Business details:** Amigos logo, legal name, GSTIN, address, phone, email, shipping charges and free-shipping threshold, and policy texts (I can draft them).
+- **Business details:** Amigos logo, phone, email, shipping charges and free-shipping threshold, and policy texts (I can draft them).
 - **Prices and stock per SKU,** using the bulk upload template, and product images.
 
 ## Verification
