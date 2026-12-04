@@ -2,6 +2,7 @@ import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
 import AdminLoading from "@/app/admin/loading";
+import ExpandableRow from "@/components/admin/ExpandableRow";
 import OrderStatusControl from "@/components/admin/OrderStatusControl";
 import Pagination from "@/components/admin/Pagination";
 import { Badge, Card, PageHeader, table } from "@/components/admin/ui";
@@ -9,6 +10,7 @@ import Icon from "@/components/ui/Icon";
 import { requireAdmin } from "@/lib/auth-guards";
 import { connectDB } from "@/lib/db";
 import { formatDate, formatInr } from "@/lib/format";
+import { imageUrl } from "@/lib/image-url";
 import { STATUS_INFO } from "@/lib/order-status";
 import Order from "@/models/Order";
 import { updateOrderStatus } from "./actions";
@@ -28,6 +30,67 @@ export default function OrdersPage({ searchParams }) {
         <OrderTable searchParams={searchParams} />
       </Suspense>
     </>
+  );
+}
+
+const COLUMNS = 11; // cells after the arrow
+
+// The order's items, shown when its row is opened.
+function OrderItems({ items }) {
+  return (
+    <table className="text-left font-body text-body-md">
+      <thead className={table.thead}>
+        <tr>
+          <th className={table.th}>Product ID</th>
+          <th className={table.th}>Product Title</th>
+          <th className={table.th}>Image</th>
+          <th className={table.th}>Quantity</th>
+          <th className={table.th}>Price</th>
+          <th className={table.th}>Sub Total</th>
+        </tr>
+      </thead>
+      <tbody className="bg-surface">
+        {items.map((it) => (
+          <tr key={it.sku} className="border-t border-outline-variant">
+            <td className={`${table.td} font-mono text-label-sm`}>
+              <Link
+                href={`/admin/products/${it.product}/edit`}
+                className="hover:text-secondary"
+              >
+                {String(it.product)}
+              </Link>
+            </td>
+            <td className={table.td}>
+              {it.title}
+              <span className="block font-mono text-label-sm text-on-surface-variant">
+                {it.sku}
+              </span>
+            </td>
+            <td className={table.td}>
+              {it.image ? (
+                // biome-ignore lint/performance/noImgElement: Cloudinary-resized thumbnail
+                <img
+                  src={imageUrl(it.image, 96)}
+                  alt=""
+                  className="w-12 h-12 rounded object-contain bg-surface-container-low border border-outline-variant"
+                />
+              ) : (
+                <span className="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-outline">
+                  <Icon name="image" className="text-title-lg" />
+                </span>
+              )}
+            </td>
+            <td className={table.td}>{it.qty}</td>
+            <td className={`${table.td} whitespace-nowrap`}>
+              {formatInr(it.unitPrice)}
+            </td>
+            <td className={`${table.td} whitespace-nowrap`}>
+              {formatInr(it.lineTotal)}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 
@@ -72,7 +135,7 @@ async function OrderTable({ searchParams }) {
     .skip((current - 1) * PER_PAGE)
     .limit(PER_PAGE)
     .select(
-      "orderNumber email shippingAddress items.qty amounts.total status attention createdAt",
+      "orderNumber user email shippingAddress items amounts.total status attention invoiceNumber createdAt",
     )
     .lean();
   const params = Object.fromEntries(
@@ -133,24 +196,34 @@ async function OrderTable({ searchParams }) {
         <table className={table.table}>
           <thead className={table.thead}>
             <tr>
-              <th className={table.th}>Order</th>
+              <th className={table.th}>
+                <span className="sr-only">Items</span>
+              </th>
+              <th className={table.th}>Order ID</th>
               <th className={table.th}>Name</th>
-              <th className={table.th}>Phone</th>
+              <th className={table.th}>Phone Number</th>
               <th className={table.th}>Address</th>
               <th className={table.th}>Pincode</th>
-              <th className={table.th}>Total</th>
+              <th className={table.th}>Total Amount</th>
               <th className={table.th}>Email</th>
-              <th className={table.th}>Status</th>
+              <th className={table.th}>User ID</th>
+              <th className={table.th}>Order Status</th>
               <th className={table.th}>Date</th>
+              <th className={table.th}>Invoice</th>
             </tr>
           </thead>
           <tbody>
             {orders.map((o) => {
               const id = String(o._id);
               const a = o.shippingAddress ?? {};
-              const units = o.items.reduce((n, i) => n + i.qty, 0);
               return (
-                <tr key={id} className={table.tr}>
+                <ExpandableRow
+                  key={id}
+                  label={o.orderNumber}
+                  colSpan={COLUMNS}
+                  className={table.tr}
+                  details={<OrderItems items={o.items} />}
+                >
                   <td className={`${table.td} whitespace-nowrap`}>
                     <Link
                       href={`/admin/orders/${id}`}
@@ -158,11 +231,10 @@ async function OrderTable({ searchParams }) {
                     >
                       {o.orderNumber}
                     </Link>
-                    <span className="block font-body text-body-sm text-on-surface-variant">
-                      {units} item{units === 1 ? "" : "s"}
-                    </span>
                     {o.attention?.reason && (
-                      <Badge tone="danger">Needs attention</Badge>
+                      <span className="block">
+                        <Badge tone="danger">Needs attention</Badge>
+                      </span>
                     )}
                   </td>
                   <td className={`${table.td} min-w-36`}>{a.fullName}</td>
@@ -178,6 +250,14 @@ async function OrderTable({ searchParams }) {
                   </td>
                   <td className={table.td}>{o.email}</td>
                   <td className={table.td}>
+                    <Link
+                      href={`/admin/users?q=${encodeURIComponent(o.email)}`}
+                      className="font-mono text-label-sm text-primary hover:text-secondary"
+                    >
+                      {String(o.user)}
+                    </Link>
+                  </td>
+                  <td className={table.td}>
                     <OrderStatusControl
                       action={updateOrderStatus.bind(null, id)}
                       status={o.status}
@@ -187,13 +267,32 @@ async function OrderTable({ searchParams }) {
                   <td className={`${table.td} whitespace-nowrap`}>
                     {formatDate(o.createdAt)}
                   </td>
-                </tr>
+                  <td className={table.td}>
+                    {o.invoiceNumber ? (
+                      <a
+                        href={`/admin/orders/${id}/invoice`}
+                        aria-label={`Download invoice ${o.invoiceNumber}`}
+                        title={`Invoice ${o.invoiceNumber}`}
+                        className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface hover:text-secondary"
+                      >
+                        <Icon name="download" className="text-title-lg" />
+                      </a>
+                    ) : (
+                      <span
+                        title="The invoice is created when payment is received"
+                        className="w-10 h-10 rounded-full flex items-center justify-center text-outline-variant"
+                      >
+                        <Icon name="download" className="text-title-lg" />
+                      </span>
+                    )}
+                  </td>
+                </ExpandableRow>
               );
             })}
             {orders.length === 0 && (
               <tr>
                 <td
-                  colSpan={9}
+                  colSpan={COLUMNS + 1}
                   className="px-gutter-md py-gutter-xl text-center text-on-surface-variant"
                 >
                   No orders match these filters.
