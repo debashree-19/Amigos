@@ -43,6 +43,8 @@ const ProductSchema = new Schema(
 
     isEnabled: { type: Boolean, default: false, index: true },
     isObsolete: { type: Boolean, default: false },
+    // Shown in Best Sellers on the home page.
+    isBestSeller: { type: Boolean, default: false, index: true },
     sourceUrl: { type: String, trim: true },
     seo: { title: String, description: String },
     salesCount: { type: Number, default: 0 },

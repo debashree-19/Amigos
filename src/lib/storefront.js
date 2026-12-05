@@ -132,6 +132,7 @@ export async function listProducts(opts) {
   ]);
   const base = { ...visible };
   if (opts.categoryId) base.categoryTrail = oid(opts.categoryId);
+  if (opts.bestSeller) base.isBestSeller = true;
 
   let score = null;
   if (opts.q) {

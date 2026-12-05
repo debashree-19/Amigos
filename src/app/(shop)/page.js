@@ -20,6 +20,8 @@ const LATEST = {
   sort: "newest",
   page: 1,
 };
+// The products marked Best Seller in the admin.
+const BEST_SELLERS = { ...LATEST, sort: "featured", bestSeller: true };
 
 const TRUST = [
   {
@@ -40,11 +42,13 @@ const TRUST = [
 ];
 
 export default async function Home() {
-  const [categories, brands, latest] = await Promise.all([
+  const [categories, brands, latest, best] = await Promise.all([
     getHomeCategories(),
     getStoreBrands(),
     listProducts(LATEST),
+    listProducts(BEST_SELLERS),
   ]);
+  const bestSellers = best.items;
   const products = latest.items.slice(0, 8);
   // Hero photos: one product photo from each of the first four categories.
   const heroPhotos = categories
@@ -204,6 +208,24 @@ export default async function Home() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+      )}
+
+      {bestSellers.length > 0 && (
+        <section className="max-w-7xl mx-auto px-page-margin py-section">
+          <div className="flex flex-col gap-gutter-xs mb-gutter-lg">
+            <h2 className="font-headline text-headline-lg text-on-surface">
+              Best Sellers
+            </h2>
+            <p className="font-body text-body-md text-on-surface-variant">
+              The instruments our customers buy most.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            {bestSellers.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
           </div>
         </section>
       )}

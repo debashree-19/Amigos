@@ -77,6 +77,7 @@ async function EditProductForm({ params, searchParams }) {
     })),
     isEnabled: p.isEnabled,
     isObsolete: p.isObsolete,
+    isBestSeller: Boolean(p.isBestSeller),
     seoTitle: p.seo?.title ?? "",
     seoDescription: p.seo?.description ?? "",
   };

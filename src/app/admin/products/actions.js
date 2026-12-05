@@ -92,6 +92,7 @@ const ProductInput = z.object({
     ),
   isEnabled: z.boolean(),
   isObsolete: z.boolean(),
+  isBestSeller: z.boolean(),
   seoTitle: z.string().trim().max(120),
   seoDescription: z.string().trim().max(320),
 });
@@ -112,6 +113,7 @@ function readForm(formData) {
     variants: parseJson(formData.get("variants")) ?? [],
     isEnabled: formData.get("isEnabled") === "on",
     isObsolete: formData.get("isObsolete") === "on",
+    isBestSeller: formData.get("isBestSeller") === "on",
     seoTitle: text("seoTitle"),
     seoDescription: text("seoDescription"),
   };
@@ -218,6 +220,7 @@ export async function saveProduct(id, _prev, formData) {
     variants: data.variants.map(({ _id, ...v }) => (_id ? { _id, ...v } : v)),
     isEnabled: data.isEnabled,
     isObsolete: data.isObsolete,
+    isBestSeller: data.isBestSeller,
     seo: { title: data.seoTitle, description: data.seoDescription },
   });
   try {
@@ -246,6 +249,18 @@ export async function toggleProductEnabled(id) {
   const product = await Product.findById(id).select("isEnabled");
   if (!product) return { error: "This product no longer exists." };
   product.isEnabled = !product.isEnabled;
+  await product.save();
+  updateTag(PRODUCTS_TAG);
+  refresh();
+}
+
+export async function toggleProductBestSeller(id) {
+  await requireAdmin();
+  if (!objectId.safeParse(id).success) return { error: "Invalid product" };
+  await connectDB();
+  const product = await Product.findById(id).select("isBestSeller");
+  if (!product) return { error: "This product no longer exists." };
+  product.isBestSeller = !product.isBestSeller;
   await product.save();
   updateTag(PRODUCTS_TAG);
   refresh();

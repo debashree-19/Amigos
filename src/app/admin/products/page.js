@@ -24,6 +24,7 @@ import Product from "@/models/Product";
 import {
   deleteProduct,
   setProductsEnabled,
+  toggleProductBestSeller,
   toggleProductEnabled,
 } from "./actions";
 import { getBrandOptions, getCategoryOptions } from "./data";
@@ -74,7 +75,7 @@ async function ProductTable({ searchParams }) {
     category: objectId.safeParse(one("category")).success
       ? one("category")
       : "",
-    status: ["enabled", "disabled"].includes(one("status"))
+    status: ["enabled", "disabled", "bestseller"].includes(one("status"))
       ? one("status")
       : "",
   };
@@ -87,7 +88,8 @@ async function ProductTable({ searchParams }) {
   }
   if (filters.brand) query.brand = filters.brand;
   if (filters.category) query.categoryTrail = filters.category;
-  if (filters.status) query.isEnabled = filters.status === "enabled";
+  if (filters.status === "bestseller") query.isBestSeller = true;
+  else if (filters.status) query.isEnabled = filters.status === "enabled";
 
   await connectDB();
   const [categories, brands, total] = await Promise.all([
@@ -102,7 +104,7 @@ async function ProductTable({ searchParams }) {
     .skip((current - 1) * PER_PAGE)
     .limit(PER_PAGE)
     .select(
-      "title slug brand category categoryTrail images variants isEnabled isObsolete minPrice maxPrice isPurchasable",
+      "title slug brand category categoryTrail images variants isEnabled isObsolete isBestSeller minPrice maxPrice isPurchasable",
     )
     .lean();
 
@@ -172,6 +174,7 @@ async function ProductTable({ searchParams }) {
           <option value="">Enabled & disabled</option>
           <option value="enabled">Enabled</option>
           <option value="disabled">Disabled</option>
+          <option value="bestseller">Best Sellers</option>
         </select>
         <button
           type="submit"
@@ -225,6 +228,7 @@ async function ProductTable({ searchParams }) {
               <th className={table.th}>Models</th>
               <th className={table.th}>Stock</th>
               <th className={table.th}>Enabled</th>
+              <th className={table.th}>Best Seller</th>
               <th className={`${table.th} text-right`}>Action</th>
             </tr>
           </thead>
@@ -324,6 +328,18 @@ async function ProductTable({ searchParams }) {
                       <Switch on={p.isEnabled} />
                     </RowAction>
                   </td>
+                  <td className={table.td}>
+                    <RowAction
+                      action={toggleProductBestSeller.bind(null, id)}
+                      label={
+                        p.isBestSeller
+                          ? `Remove ${p.title} from Best Sellers`
+                          : `Add ${p.title} to Best Sellers`
+                      }
+                    >
+                      <Switch on={Boolean(p.isBestSeller)} />
+                    </RowAction>
+                  </td>
                   <td className={`${table.td} text-right`}>
                     <div className="inline-flex items-start gap-gutter-xs">
                       <Link
@@ -350,7 +366,7 @@ async function ProductTable({ searchParams }) {
             {products.length === 0 && (
               <tr>
                 <td
-                  colSpan={10}
+                  colSpan={11}
                   className="px-gutter-md py-gutter-xl text-center text-on-surface-variant"
                 >
                   No products match these filters.

@@ -32,6 +32,7 @@ const EMPTY = {
   ],
   isEnabled: false,
   isObsolete: false,
+  isBestSeller: false,
   seoTitle: "",
   seoDescription: "",
 };

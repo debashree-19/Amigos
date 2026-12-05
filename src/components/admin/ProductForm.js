@@ -202,6 +202,22 @@ export default function ProductForm({
               </span>
             </span>
           </label>
+          <label className="flex items-start gap-gutter-sm cursor-pointer">
+            <input
+              type="checkbox"
+              name="isBestSeller"
+              defaultChecked={v.isBestSeller}
+              className="mt-0.5 w-5 h-5 accent-primary"
+            />
+            <span>
+              <span className="block font-label text-label-lg">
+                Best Seller
+              </span>
+              <span className="block font-body text-body-sm text-on-surface-variant">
+                Shown in Best Sellers on the home page while it is on sale.
+              </span>
+            </span>
+          </label>
           {sourceUrl && (
             <a
               href={sourceUrl}
