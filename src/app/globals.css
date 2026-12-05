@@ -102,3 +102,73 @@
   direction: ltr;
   vertical-align: middle;
 }
+
+/* HTML written in the admin or copied from brand sites: product descriptions,
+   articles and pages. Only the tags sanitizeDescription keeps need styles. */
+.rich-text {
+  font-family: var(--font-body);
+  font-size: var(--text-body-md);
+  line-height: 1.65;
+  color: var(--color-on-surface);
+  overflow-wrap: anywhere;
+}
+.rich-text > * + * {
+  margin-top: 0.85em;
+}
+.rich-text h2,
+.rich-text h3,
+.rich-text h4 {
+  font-family: var(--font-headline);
+  color: var(--color-primary);
+  line-height: 1.25;
+  margin-top: 1.4em;
+}
+.rich-text h2 {
+  font-size: var(--text-headline-md);
+  font-weight: 600;
+}
+.rich-text h3,
+.rich-text h4 {
+  font-size: var(--text-title-lg);
+  font-weight: 600;
+}
+.rich-text a {
+  color: var(--color-secondary);
+  text-decoration: underline;
+}
+.rich-text ul,
+.rich-text ol {
+  padding-left: 1.4em;
+}
+.rich-text ul {
+  list-style: disc;
+}
+.rich-text ol {
+  list-style: decimal;
+}
+.rich-text li + li {
+  margin-top: 0.3em;
+}
+.rich-text img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.rich-text table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--text-body-sm);
+}
+.rich-text th,
+.rich-text td {
+  border: 1px solid var(--color-outline-variant);
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.rich-text th {
+  background: var(--color-surface-container-low);
+  color: var(--color-primary);
+}

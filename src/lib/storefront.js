@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import { cacheLife, cacheTag } from "next/cache";
 import { BRANDS_TAG, CATEGORIES_TAG, PRODUCTS_TAG } from "@/lib/catalog";
 import { connectDB, isDbConfigured } from "@/lib/db";
+import { sanitizeDescription } from "@/lib/sanitize-description";
 import Brand from "@/models/Brand";
 import Category from "@/models/Category";
 import Product from "@/models/Product";
@@ -312,5 +313,82 @@ export async function listProducts(opts) {
         r[`spec_${f.key}`].map((v) => ({ value: String(v._id), n: v.n })),
       ]),
     ),
+  };
+}
+
+// One product for its page, or null if it isn't on sale. Only models that are
+// switched on and priced are returned.
+export async function getStoreProduct(slug) {
+  "use cache";
+  cacheLife("max");
+  cacheTag(PRODUCTS_TAG, CATEGORIES_TAG, BRANDS_TAG);
+  if (!isDbConfigured()) return null;
+  await connectDB();
+
+  const [visible, brands, categories] = await Promise.all([
+    visibleMatch(),
+    getStoreBrands(),
+    getStoreCategories(),
+  ]);
+  const p = await Product.findOne({ slug: String(slug), ...visible }).lean();
+  if (!p) return null;
+
+  const category = categories.find((c) => c.id === String(p.category));
+  // Spec fields from the category and the ones above it (lower ones win).
+  const byId = new Map(categories.map((c) => [c.id, c]));
+  const fields = new Map();
+  for (const id of [...category.ancestors, category.id]) {
+    for (const f of byId.get(id)?.specFields ?? []) {
+      fields.delete(f.key);
+      fields.set(f.key, f);
+    }
+  }
+  const specValues =
+    p.specs instanceof Map ? Object.fromEntries(p.specs) : (p.specs ?? {});
+  const specs = [...fields.values()]
+    .filter((f) => specValues[f.key] != null && specValues[f.key] !== "")
+    .map((f) => ({
+      key: f.key,
+      label: f.label,
+      value: `${specValues[f.key]}${f.unit ? ` ${f.unit}` : ""}`,
+    }));
+  const brand = brands.find((b) => b.id === String(p.brand));
+
+  return {
+    id: String(p._id),
+    title: p.title,
+    slug: p.slug,
+    brand: brand?.name ?? "",
+    brandSlug: brand?.slug ?? "",
+    categoryId: category.id,
+    trail: [...category.ancestors, category.id].map((id) => {
+      const c = byId.get(id);
+      return { name: c.name, href: `/category/${c.path}` };
+    }),
+    shortDescription: p.shortDescription ?? "",
+    description: sanitizeDescription(p.description ?? ""),
+    images: (p.images ?? []).map((i) => ({
+      url: i.url,
+      alt: i.alt || p.title,
+    })),
+    specs,
+    extraSpecs: (p.extraSpecs ?? []).map((s) => ({
+      label: s.label,
+      value: s.value,
+    })),
+    models: p.variants
+      .filter((v) => v.isEnabled && v.price > 0)
+      .map((v) => ({
+        id: String(v._id),
+        sku: v.sku,
+        price: v.price,
+        mrp: v.mrp > v.price ? v.mrp : null,
+        stock: v.stock ?? 0,
+        gstRate: v.gstRate ?? 18,
+      })),
+    minPrice: p.minPrice,
+    inStock: p.inStock,
+    isObsolete: p.isObsolete,
+    seo: { title: p.seo?.title ?? "", description: p.seo?.description ?? "" },
   };
 }
