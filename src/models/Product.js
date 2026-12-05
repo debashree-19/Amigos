@@ -11,6 +11,37 @@ const VariantSchema = new Schema({
   isEnabled: { type: Boolean, default: true },
 });
 
+// A series' technical specifications, one column per model (see src/lib/spec-sheet.js).
+// A row with one value applies to every model.
+const SpecSheetSchema = new Schema(
+  {
+    models: [
+      {
+        _id: false,
+        name: { type: String, trim: true },
+        description: { type: String, trim: true },
+      },
+    ],
+    groups: [
+      {
+        _id: false,
+        title: { type: String, trim: true },
+        rows: [
+          {
+            _id: false,
+            label: { type: String, trim: true },
+            values: [String],
+            key: { type: Boolean, default: false }, // shown in the Models table
+          },
+        ],
+      },
+    ],
+    datasheetUrl: { type: String, trim: true }, // the brand's datasheet PDF
+    source: { type: String, trim: true }, // the page it was imported from
+  },
+  { _id: false },
+);
+
 const ProductSchema = new Schema(
   {
     title: { type: String, required: true, trim: true },
@@ -36,6 +67,7 @@ const ProductSchema = new Schema(
     description: { type: String },
     specs: { type: Map, of: Schema.Types.Mixed, default: {} }, // keyed by Category.specFields[].key
     extraSpecs: [{ _id: false, label: String, value: String }],
+    specSheet: { type: SpecSheetSchema, default: null },
     images: [ImageSchema],
     // Images used inside the description (copied with it), kept so they are deleted with the product.
     contentImages: [ImageSchema],

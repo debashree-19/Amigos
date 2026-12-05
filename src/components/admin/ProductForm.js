@@ -8,6 +8,7 @@ import SubmitButton from "@/components/ui/SubmitButton";
 import TextField from "@/components/ui/TextField";
 import CategoryCascade from "./CategoryCascade";
 import ProductImages from "./ProductImages";
+import SpecSheetEditor from "./SpecSheetEditor";
 import { Card } from "./ui";
 import { useFormAction } from "./useFormAction";
 
@@ -61,7 +62,6 @@ export default function ProductForm({
   const [images, setImages] = useState(initial.images);
   const [variants, setVariants] = useState(initial.variants);
   const [specs, setSpecs] = useState(initial.specs);
-  const [extraSpecs, setExtraSpecs] = useState(initial.extraSpecs);
 
   const specFields =
     categories.find((c) => c.id === category)?.specFields ?? [];
@@ -83,7 +83,7 @@ export default function ProductForm({
       <input
         type="hidden"
         name="extraSpecs"
-        value={JSON.stringify(extraSpecs)}
+        value={JSON.stringify(initial.extraSpecs)}
       />
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-gutter-lg">
@@ -361,7 +361,7 @@ export default function ProductForm({
           <p className="font-body text-body-sm text-on-surface-variant">
             {specFields.length
               ? "These fields come from the category and are used on the Compare page and in filters."
-              : "This category has no spec fields yet; add them in the category's settings. You can still add specs below."}
+              : "This category has no spec fields yet; add them in the category's settings."}
           </p>
         </div>
         {specFields.length > 0 && (
@@ -387,72 +387,16 @@ export default function ProductForm({
             ))}
           </div>
         )}
-        <div className="flex flex-col gap-gutter-sm">
-          <h3 className="font-label text-label-lg text-on-surface">
-            Other specs
-          </h3>
-          {extraSpecs.map((s, i) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: rows have no id
-            <div key={i} className="flex flex-wrap items-start gap-gutter-sm">
-              <div className="w-full sm:w-64">
-                <input
-                  aria-label={`Spec ${i + 1} label`}
-                  value={s.label}
-                  placeholder="e.g. Weight"
-                  maxLength={80}
-                  onChange={(e) =>
-                    setExtraSpecs((list) =>
-                      list.map((x, j) =>
-                        j === i ? { ...x, label: e.target.value } : x,
-                      ),
-                    )
-                  }
-                  className={`${inputClass} ${errors[`extraSpecs.${i}.label`] ? "border-error" : ""}`}
-                />
-                <FieldError message={errors[`extraSpecs.${i}.label`]} />
-              </div>
-              <div className="flex-1 min-w-48">
-                <input
-                  aria-label={`Spec ${i + 1} value`}
-                  value={s.value}
-                  placeholder="e.g. 2.5 kg"
-                  maxLength={300}
-                  onChange={(e) =>
-                    setExtraSpecs((list) =>
-                      list.map((x, j) =>
-                        j === i ? { ...x, value: e.target.value } : x,
-                      ),
-                    )
-                  }
-                  className={`${inputClass} ${errors[`extraSpecs.${i}.value`] ? "border-error" : ""}`}
-                />
-                <FieldError message={errors[`extraSpecs.${i}.value`]} />
-              </div>
-              <button
-                type="button"
-                aria-label={`Remove spec ${i + 1}`}
-                onClick={() =>
-                  setExtraSpecs((list) => list.filter((_, j) => j !== i))
-                }
-                className="w-10 h-10 rounded-full text-error hover:bg-error/10"
-              >
-                <Icon name="close" className="text-title-md" />
-              </button>
-            </div>
-          ))}
-          <div>
-            <button
-              type="button"
-              onClick={() =>
-                setExtraSpecs((list) => [...list, { label: "", value: "" }])
-              }
-              className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-outline-variant font-label text-label-lg hover:border-secondary hover:text-secondary"
-            >
-              <Icon name="add" className="text-title-md" />
-              Add spec
-            </button>
-          </div>
-        </div>
+      </Card>
+
+      <Card className="p-gutter-lg">
+        <SpecSheetEditor
+          initial={initial.specSheet}
+          skus={variants.map((x) => x.sku)}
+          error={
+            Object.entries(errors).find(([k]) => k.startsWith("specSheet"))?.[1]
+          }
+        />
       </Card>
 
       <Card className="p-gutter-lg flex flex-col gap-gutter-md">

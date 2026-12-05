@@ -33,6 +33,7 @@ const EMPTY = {
   isEnabled: false,
   isObsolete: false,
   isBestSeller: false,
+  specSheet: { models: [], groups: [], datasheetUrl: "", source: "" },
   seoTitle: "",
   seoDescription: "",
 };

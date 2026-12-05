@@ -10,6 +10,7 @@ import { connectDB } from "@/lib/db";
 import { parseRupees } from "@/lib/money";
 import { sanitizeDescription } from "@/lib/sanitize-description";
 import { slugify } from "@/lib/slugify";
+import { compactSheet, MAX_SHEET } from "@/lib/spec-sheet";
 import {
   imageField,
   objectId,
@@ -65,6 +66,50 @@ const Variant = z
     path: ["mrp"],
   });
 
+const sheetText = z
+  .string()
+  .trim()
+  .max(MAX_SHEET.text, "This text is too long");
+const SpecSheetInput = z
+  .object({
+    models: z
+      .array(
+        z.object({
+          name: z.string().trim().max(100, "Model name is too long"),
+          description: sheetText,
+        }),
+      )
+      .max(MAX_SHEET.models, `At most ${MAX_SHEET.models} models`),
+    groups: z
+      .array(
+        z.object({
+          title: z.string().trim().max(200, "Group title is too long"),
+          rows: z.array(
+            z.object({
+              label: z.string().trim().max(300, "Spec name is too long"),
+              values: z.array(sheetText).max(MAX_SHEET.models),
+              key: z.boolean(),
+            }),
+          ),
+        }),
+      )
+      .max(MAX_SHEET.groups, `At most ${MAX_SHEET.groups} groups`),
+    datasheetUrl: z
+      .string()
+      .trim()
+      .max(500)
+      .refine(
+        (v) => v === "" || /^https?:\/\/\S+$/i.test(v),
+        "Enter a link that starts with https://",
+      ),
+    source: z.string().trim().max(500).default(""),
+  })
+  .refine(
+    (s) => s.groups.reduce((n, g) => n + g.rows.length, 0) <= MAX_SHEET.rows,
+    `At most ${MAX_SHEET.rows} spec rows`,
+  );
+const EMPTY_SHEET = { models: [], groups: [], datasheetUrl: "", source: "" };
+
 const ProductInput = z.object({
   title: z.string().trim().min(1, "Enter a name").max(200),
   slug,
@@ -93,6 +138,7 @@ const ProductInput = z.object({
   isEnabled: z.boolean(),
   isObsolete: z.boolean(),
   isBestSeller: z.boolean(),
+  specSheet: SpecSheetInput,
   seoTitle: z.string().trim().max(120),
   seoDescription: z.string().trim().max(320),
 });
@@ -114,9 +160,18 @@ function readForm(formData) {
     isEnabled: formData.get("isEnabled") === "on",
     isObsolete: formData.get("isObsolete") === "on",
     isBestSeller: formData.get("isBestSeller") === "on",
+    specSheet: parseJson(formData.get("specSheet")) ?? EMPTY_SHEET,
     seoTitle: text("seoTitle"),
     seoDescription: text("seoDescription"),
   };
+}
+
+// The spec sheet as stored, or null when nothing is in it.
+function sheetToSave(input) {
+  const sheet = compactSheet(input);
+  return sheet.models.length || sheet.groups.length || sheet.datasheetUrl
+    ? sheet
+    : null;
 }
 
 // Where to go after saving: the product list, keeping its filters.
@@ -221,6 +276,7 @@ export async function saveProduct(id, _prev, formData) {
     isEnabled: data.isEnabled,
     isObsolete: data.isObsolete,
     isBestSeller: data.isBestSeller,
+    specSheet: sheetToSave(data.specSheet),
     seo: { title: data.seoTitle, description: data.seoDescription },
   });
   try {

@@ -422,10 +422,31 @@ function shapeProduct(p, brands, categories) {
         stock: v.stock ?? 0,
         gstRate: v.gstRate ?? 18,
       })),
+    specSheet: shapeSheet(p.specSheet),
     minPrice: p.minPrice,
     inStock: p.inStock,
     isObsolete: p.isObsolete,
     seo: { title: p.seo?.title ?? "", description: p.seo?.description ?? "" },
+  };
+}
+
+// A series' spec sheet as plain data, or null when it has nothing to show.
+function shapeSheet(sheet) {
+  if (!sheet?.models?.length && !sheet?.groups?.length) return null;
+  return {
+    models: (sheet.models ?? []).map((m) => ({
+      name: m.name,
+      description: m.description ?? "",
+    })),
+    groups: (sheet.groups ?? []).map((g) => ({
+      title: g.title ?? "",
+      rows: g.rows.map((r) => ({
+        label: r.label ?? "",
+        values: [...r.values],
+        key: Boolean(r.key),
+      })),
+    })),
+    datasheetUrl: sheet.datasheetUrl ?? "",
   };
 }
 

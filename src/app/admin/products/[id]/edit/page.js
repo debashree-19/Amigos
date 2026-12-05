@@ -78,6 +78,22 @@ async function EditProductForm({ params, searchParams }) {
     isEnabled: p.isEnabled,
     isObsolete: p.isObsolete,
     isBestSeller: Boolean(p.isBestSeller),
+    specSheet: {
+      models: (p.specSheet?.models ?? []).map((m) => ({
+        name: m.name ?? "",
+        description: m.description ?? "",
+      })),
+      groups: (p.specSheet?.groups ?? []).map((g) => ({
+        title: g.title ?? "",
+        rows: g.rows.map((r) => ({
+          label: r.label ?? "",
+          values: [...r.values],
+          key: Boolean(r.key),
+        })),
+      })),
+      datasheetUrl: p.specSheet?.datasheetUrl ?? "",
+      source: p.specSheet?.source ?? "",
+    },
     seoTitle: p.seo?.title ?? "",
     seoDescription: p.seo?.description ?? "",
   };
