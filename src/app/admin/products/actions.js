@@ -249,7 +249,8 @@ export async function toggleProductEnabled(id) {
   const product = await Product.findById(id).select("isEnabled");
   if (!product) return { error: "This product no longer exists." };
   product.isEnabled = !product.isEnabled;
-  await product.save();
+  // Keep updatedAt, so the row stays in place in the list (sorted by it).
+  await product.save({ timestamps: false });
   updateTag(PRODUCTS_TAG);
   refresh();
 }
@@ -261,7 +262,8 @@ export async function toggleProductBestSeller(id) {
   const product = await Product.findById(id).select("isBestSeller");
   if (!product) return { error: "This product no longer exists." };
   product.isBestSeller = !product.isBestSeller;
-  await product.save();
+  // Keep updatedAt, so the row stays in place in the list (sorted by it).
+  await product.save({ timestamps: false });
   updateTag(PRODUCTS_TAG);
   refresh();
 }
@@ -278,6 +280,7 @@ export async function setProductsEnabled(enable, _prev, formData) {
   const res = await Product.updateMany(
     { _id: { $in: ids } },
     { isEnabled: enable },
+    { timestamps: false },
   );
   updateTag(PRODUCTS_TAG);
   refresh();
