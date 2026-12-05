@@ -194,6 +194,7 @@ async function Product({ params }) {
           <BuyBox
             key={p.id}
             models={p.models}
+            productId={p.id}
             productTitle={p.title}
             productSlug={p.slug}
           />

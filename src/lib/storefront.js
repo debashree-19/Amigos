@@ -78,7 +78,7 @@ export async function getStoreBrands() {
 
 // The rule for a product being on sale: switched on, at least one priced model,
 // its brand on and every category in its trail on.
-async function visibleMatch() {
+export async function visibleMatch() {
   const [categories, brands] = await Promise.all([
     getStoreCategories(),
     getStoreBrands(),

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import CartLink from "@/components/shop/cart/CartLink";
 import Icon from "@/components/ui/Icon";
 import { site } from "@/config/site";
 import { getActiveBrandNames, getNavCategories } from "@/lib/catalog";
@@ -76,9 +77,7 @@ export default async function Header() {
             <Suspense fallback={<LoggedOutLinks />}>
               <HeaderAccount />
             </Suspense>
-            <Link href="/cart" aria-label="Cart" className={iconButton}>
-              <Icon name="shopping_bag" className="text-title-lg" />
-            </Link>
+            <CartLink className={iconButton} />
           </div>
         </div>
 

@@ -3,11 +3,17 @@
 import Link from "next/link";
 import { useState } from "react";
 import Icon from "@/components/ui/Icon";
+import { addToCart, useCart } from "@/lib/cart-store";
 import { formatInr } from "@/lib/format";
 
 // Price, model choice, quantity and the buttons. `models` are the product's
 // models on sale (priced and switched on).
-export default function BuyBox({ models, productTitle, productSlug }) {
+export default function BuyBox({
+  models,
+  productId,
+  productTitle,
+  productSlug,
+}) {
   const [index, setIndex] = useState(() =>
     Math.max(
       0,
@@ -15,12 +21,33 @@ export default function BuyBox({ models, productTitle, productSlug }) {
     ),
   );
   const [qty, setQty] = useState(1);
+  const [added, setAdded] = useState("");
+  const cart = useCart();
   const model = models[index];
+  const inCart =
+    cart.items.find((x) => x.productId === productId && x.sku === model.sku)
+      ?.qty ?? 0;
+  const canAdd = model.stock > 0 && inCart < Math.min(model.stock, 99);
   const maxQty = Math.max(1, Math.min(model.stock, 99));
   const pick = (i) => {
     setIndex(i);
     setQty(1);
+    setAdded("");
   };
+
+  function add() {
+    const now = addToCart({
+      productId,
+      sku: model.sku,
+      qty,
+      max: model.stock,
+    });
+    setAdded(
+      now - inCart < qty
+        ? `Only ${model.stock} in stock: your cart now has ${now}.`
+        : `Added to cart (${now} in cart).`,
+    );
+  }
 
   return (
     <div className="rounded-md bg-secondary-container border-2 border-secondary p-gutter-lg flex flex-col gap-gutter-md">
@@ -115,15 +142,18 @@ export default function BuyBox({ models, productTitle, productSlug }) {
             +
           </button>
         </div>
-        {/* The cart is added with checkout; until then the button is shown but off. */}
         <button
           type="button"
-          disabled
-          title="Online ordering opens soon"
+          onClick={add}
+          disabled={!canAdd}
           className="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <Icon name="shopping_bag" className="text-title-md" />
-          {model.stock > 0 ? "Add to Cart" : "Out of Stock"}
+          {model.stock === 0
+            ? "Out of Stock"
+            : canAdd
+              ? "Add to Cart"
+              : "All in stock are in your cart"}
         </button>
         <Link
           href={`/contact?product=${encodeURIComponent(productSlug)}&model=${encodeURIComponent(model.sku)}`}
@@ -133,6 +163,18 @@ export default function BuyBox({ models, productTitle, productSlug }) {
           Request a Quote
         </Link>
       </div>
+      {added && (
+        <output className="flex flex-wrap items-center gap-gutter-sm font-body text-body-md text-on-secondary-container">
+          <Icon name="check_circle" className="text-title-md text-secondary" />
+          {added}
+          <Link
+            href="/cart"
+            className="font-label text-label-lg text-secondary underline"
+          >
+            View cart
+          </Link>
+        </output>
+      )}
     </div>
   );
 }
