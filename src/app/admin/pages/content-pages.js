@@ -1,6 +1,7 @@
-// The site's editable content pages. Fixed: the navbar links to these three.
+// The site's editable content pages. Fixed: the navbar links to these.
+// About Us has its own designed layout (src/app/(shop)/about/page.js), so it
+// is edited in code rather than here.
 export const CONTENT_PAGES = {
-  about: { title: "About Us", path: "/about" },
   contact: {
     title: "Contact Us",
     path: "/contact",

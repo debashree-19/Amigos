@@ -14,9 +14,9 @@ export const site = {
     pincode: "134003",
     country: "India",
   },
-  phone: "",
-  email: "",
-  whatsapp: "",
+  phone: "+91-7056115255",
+  email: "sushil@amigosolutions.net",
+  whatsapp: "917056115255", // country code + number, for wa.me links
   gstin: "06ABECA5424C1Z6", // 06 = Haryana: CGST+SGST for Haryana buyers, IGST otherwise
   // TODO(Amigos): shipping charges are awaiting the client's decision.
   // Fee per order in rupees (incl. GST); 0 = free shipping on every order.
