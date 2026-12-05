@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import CompareButton from "@/components/shop/compare/CompareButton";
 import ProductCard from "@/components/shop/ProductCard";
 import BuyBox from "@/components/shop/product/BuyBox";
 import ProductGallery from "@/components/shop/product/ProductGallery";
@@ -195,6 +196,17 @@ async function Product({ params }) {
             models={p.models}
             productTitle={p.title}
             productSlug={p.slug}
+          />
+          <CompareButton
+            className="-mt-gutter-sm"
+            item={{
+              id: p.id,
+              slug: p.slug,
+              title: p.title,
+              image: p.images[0]?.url ?? null,
+              categoryId: p.topCategory.id,
+              categoryName: p.topCategory.name,
+            }}
           />
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm font-body text-body-sm text-on-surface-variant">
             <li className="flex items-center gap-gutter-xs">

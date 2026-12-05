@@ -2,6 +2,7 @@ import Link from "next/link";
 import Icon from "@/components/ui/Icon";
 import { formatInr } from "@/lib/format";
 import { imageUrl } from "@/lib/image-url";
+import CompareButton from "./compare/CompareButton";
 
 // One product in a listing. `product` comes from listProducts().
 export default function ProductCard({ product: p }) {
@@ -42,6 +43,16 @@ export default function ProductCard({ product: p }) {
           )}
         </header>
       </Link>
+      <CompareButton
+        item={{
+          id: p.id,
+          slug: p.slug,
+          title: p.title,
+          image: p.image,
+          categoryId: p.topCategory.id,
+          categoryName: p.topCategory.name,
+        }}
+      />
       <footer className="flex items-center justify-between gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
         <span className="font-title text-title-md text-secondary tabular-nums">
           {p.maxPrice > p.minPrice && (

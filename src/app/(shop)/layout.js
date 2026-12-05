@@ -1,3 +1,4 @@
+import CompareTray from "@/components/shop/compare/CompareTray";
 import Footer from "@/components/shop/Footer";
 import Header from "@/components/shop/Header";
 
@@ -8,6 +9,7 @@ export default function ShopLayout({ children }) {
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
+      <CompareTray />
     </>
   );
 }

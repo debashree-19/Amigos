@@ -241,6 +241,7 @@ export async function listProducts(opts) {
           minPrice: 1,
           maxPrice: 1,
           inStock: 1,
+          top: { $arrayElemAt: ["$categoryTrail", 0] },
           image: { $first: "$images" },
           models: {
             $filter: {
@@ -298,6 +299,10 @@ export async function listProducts(opts) {
       image: p.image?.url ?? null,
       imageAlt: p.image?.alt || p.title,
       modelCount: p.models.length,
+      topCategory: {
+        id: String(p.top),
+        name: categories.find((c) => c.id === String(p.top))?.name ?? "",
+      },
       firstSku: p.models[0]?.sku ?? "",
     })),
     total: r.total[0]?.n ?? 0,
@@ -331,8 +336,34 @@ export async function getStoreProduct(slug) {
     getStoreCategories(),
   ]);
   const p = await Product.findOne({ slug: String(slug), ...visible }).lean();
-  if (!p) return null;
+  return p ? shapeProduct(p, brands, categories) : null;
+}
 
+// Products for the Compare page, in the order asked, leaving out any not on sale.
+export async function getStoreProductsByIds(ids) {
+  "use cache";
+  cacheLife("max");
+  cacheTag(PRODUCTS_TAG, CATEGORIES_TAG, BRANDS_TAG);
+  const valid = ids.filter((id) => mongoose.isValidObjectId(id));
+  if (!isDbConfigured() || !valid.length) return [];
+  await connectDB();
+
+  const [visible, brands, categories] = await Promise.all([
+    visibleMatch(),
+    getStoreBrands(),
+    getStoreCategories(),
+  ]);
+  const found = await Product.find({
+    _id: { $in: valid.map(oid) },
+    ...visible,
+  }).lean();
+  const byId = new Map(found.map((p) => [String(p._id), p]));
+  return valid
+    .filter((id) => byId.has(id))
+    .map((id) => shapeProduct(byId.get(id), brands, categories));
+}
+
+function shapeProduct(p, brands, categories) {
   const category = categories.find((c) => c.id === String(p.category));
   // Spec fields from the category and the ones above it (lower ones win).
   const byId = new Map(categories.map((c) => [c.id, c]));
@@ -361,6 +392,10 @@ export async function getStoreProduct(slug) {
     brand: brand?.name ?? "",
     brandSlug: brand?.slug ?? "",
     categoryId: category.id,
+    topCategory: {
+      id: category.ancestors[0] ?? category.id,
+      name: byId.get(category.ancestors[0] ?? category.id).name,
+    },
     trail: [...category.ancestors, category.id].map((id) => {
       const c = byId.get(id);
       return { name: c.name, href: `/category/${c.path}` };
