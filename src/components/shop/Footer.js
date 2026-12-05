@@ -105,11 +105,24 @@ export default async function Footer() {
         </div>
       </div>
       <div className="border-t border-outline">
-        <div className="max-w-7xl mx-auto px-page-margin py-gutter-md text-center font-body text-body-sm text-primary-container">
-          © {new Date().getFullYear()} {site.legalName}. All rights reserved.
-          {site.gstin && (
-            <span className="block sm:inline"> · GSTIN {site.gstin}</span>
-          )}
+        <div className="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-col md:flex-row items-center justify-between gap-gutter-xs text-center font-body text-body-sm text-primary-container">
+          <p>
+            © {new Date().getFullYear()} {site.legalName}. All rights reserved.
+            {site.gstin && (
+              <span className="block sm:inline"> · GSTIN {site.gstin}</span>
+            )}
+          </p>
+          <p>
+            Designed and developed by{" "}
+            <a
+              href="https://webnetic.tech/"
+              target="_blank"
+              rel="noopener"
+              className="font-label text-tertiary hover:underline"
+            >
+              Webnetic
+            </a>
+          </p>
         </div>
       </div>
     </footer>
