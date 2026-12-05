@@ -392,3 +392,48 @@ export async function getStoreProduct(slug) {
     seo: { title: p.seo?.title ?? "", description: p.seo?.description ?? "" },
   };
 }
+
+// First-level categories with how many products are on sale in each and a
+// picture: the category's own image, else a photo of one of its products.
+export async function getHomeCategories() {
+  "use cache";
+  cacheLife("max");
+  cacheTag(PRODUCTS_TAG, CATEGORIES_TAG, BRANDS_TAG);
+  if (!isDbConfigured()) return [];
+  await connectDB();
+
+  const [visible, categories] = await Promise.all([
+    visibleMatch(),
+    getStoreCategories(),
+  ]);
+  const top = { $arrayElemAt: ["$categoryTrail", 0] };
+  const [r] = await Product.aggregate([
+    { $match: visible },
+    {
+      $facet: {
+        counts: [{ $group: { _id: top, n: { $sum: 1 } } }],
+        photos: [
+          { $match: { "images.0": { $exists: true } } },
+          { $sort: { salesCount: -1, createdAt: 1 } },
+          {
+            $group: {
+              _id: top,
+              url: { $first: { $arrayElemAt: ["$images.url", 0] } },
+            },
+          },
+        ],
+      },
+    },
+  ]);
+  const count = new Map(r.counts.map((c) => [String(c._id), c.n]));
+  const photo = new Map(r.photos.map((c) => [String(c._id), c.url]));
+  return categories
+    .filter((c) => c.level === 1 && count.get(c.id))
+    .map((c) => ({
+      id: c.id,
+      name: c.name,
+      href: `/category/${c.path}`,
+      count: count.get(c.id),
+      image: c.image ?? photo.get(c.id) ?? null,
+    }));
+}
