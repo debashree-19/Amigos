@@ -18,5 +18,9 @@ export const site = {
   email: "",
   whatsapp: "",
   gstin: "06ABECA5424C1Z6", // 06 = Haryana: CGST+SGST for Haryana buyers, IGST otherwise
+  // TODO(Amigos): shipping charges are awaiting the client's decision.
+  // Fee per order in rupees (incl. GST); 0 = free shipping on every order.
+  shippingFeeInr: 0,
+  // Orders at or above this (after coupon) ship free; 0 = no free-shipping threshold.
   freeShippingThresholdInr: 0,
 };

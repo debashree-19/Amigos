@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import FormAlert from "@/components/shop/FormAlert";
 import Icon from "@/components/ui/Icon";
 import {
@@ -12,50 +12,7 @@ import {
 } from "@/lib/cart-store";
 import { formatInr } from "@/lib/format";
 import { imageUrl } from "@/lib/image-url";
-
-const noop = () => () => {};
-// False while the page is server-rendered/hydrating, true once the browser's cart is readable.
-const useHydrated = () =>
-  useSyncExternalStore(
-    noop,
-    () => true,
-    () => false,
-  );
-
-// Loads the priced cart from the server whenever the cart changes.
-function usePricedCart(cart) {
-  const [state, setState] = useState({ data: null, error: "" });
-  const key = JSON.stringify(cart);
-  useEffect(() => {
-    const { items, coupon } = JSON.parse(key);
-    if (!items.length) {
-      setState({ data: null, error: "" });
-      return;
-    }
-    const ctrl = new AbortController();
-    const timer = setTimeout(async () => {
-      try {
-        const res = await fetch("/api/cart", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ items, coupon }),
-          signal: ctrl.signal,
-        });
-        const json = await res.json();
-        if (!res.ok) throw new Error(json.error || "Couldn't load your cart.");
-        setState({ data: json, error: "" });
-      } catch (e) {
-        if (e.name !== "AbortError")
-          setState((s) => ({ ...s, error: e.message }));
-      }
-    }, 150);
-    return () => {
-      clearTimeout(timer);
-      ctrl.abort();
-    };
-  }, [key]);
-  return state;
-}
+import { useHydrated, usePricedCart } from "./usePricedCart";
 
 export default function CartView() {
   const hydrated = useHydrated();

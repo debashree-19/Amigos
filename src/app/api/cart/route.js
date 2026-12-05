@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth-guards";
 import { MAX_CART_LINES, priceCart } from "@/lib/cart";
+import { INDIAN_STATES } from "@/lib/india";
 import { clientIp, hitRateLimit, resetRateLimit } from "@/lib/rate-limit";
 
 const Body = z.object({
@@ -15,6 +16,7 @@ const Body = z.object({
     )
     .max(MAX_CART_LINES),
   coupon: z.string().max(40).optional().default(""),
+  state: z.enum(INDIAN_STATES).optional(),
 });
 
 // Prices the browser's cart: live prices, stock and coupon check.
@@ -26,7 +28,7 @@ export async function POST(request) {
   const parsed = Body.safeParse(await request.json().catch(() => null));
   if (!parsed.success)
     return NextResponse.json({ error: "Bad cart" }, { status: 400 });
-  const { items, coupon } = parsed.data;
+  const { items, coupon, state } = parsed.data;
 
   // Each different code tried counts once, so codes can't be found by guessing;
   // re-pricing with the same code (changing quantities) doesn't count again.
@@ -48,5 +50,5 @@ export async function POST(request) {
   }
 
   const user = await getCurrentUser();
-  return NextResponse.json(await priceCart(items, coupon, user));
+  return NextResponse.json(await priceCart(items, coupon, user, { state }));
 }

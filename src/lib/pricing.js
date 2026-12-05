@@ -77,3 +77,16 @@ export function orderTotals(
     total: subtotal - discount + shipping,
   };
 }
+
+// Shipping for an order worth `amount` paise (after coupon), from the shop's
+// settings in rupees. TODO(Amigos): once a fee is set, decide how its GST is
+// shown on the invoice (it is added to the total as-is for now).
+export function shippingCharge(
+  amount,
+  { shippingFeeInr, freeShippingThresholdInr },
+) {
+  if (!shippingFeeInr || amount === 0) return 0;
+  if (freeShippingThresholdInr && amount >= freeShippingThresholdInr * 100)
+    return 0;
+  return shippingFeeInr * 100;
+}

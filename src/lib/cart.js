@@ -1,7 +1,8 @@
 import mongoose from "mongoose";
+import { site } from "@/config/site";
 import { connectDB } from "@/lib/db";
 import { formatInr } from "@/lib/format";
-import { MAX_LINE_QTY, orderTotals } from "@/lib/pricing";
+import { MAX_LINE_QTY, orderTotals, shippingCharge } from "@/lib/pricing";
 import {
   getStoreBrands,
   getStoreCategories,
@@ -17,8 +18,14 @@ export const MAX_CART_LINES = 50;
 // Prices a cart from the database: live prices and stock, products no longer
 // on sale flagged, and the coupon checked. `items`: [{ productId, sku, qty }].
 // `user` (optional) lets per-customer coupon rules be checked; without it those
-// are checked again at checkout.
-export async function priceCart(items, couponCode, user = null) {
+// are checked again at checkout. `state` (the delivery state, once known)
+// splits GST into CGST+SGST (same state as the shop) or IGST.
+export async function priceCart(
+  items,
+  couponCode,
+  user = null,
+  { state } = {},
+) {
   await connectDB();
   const wanted = items
     .filter((i) => mongoose.isValidObjectId(i.productId))
@@ -80,13 +87,15 @@ export async function priceCart(items, couponCode, user = null) {
   const coupon = couponCode
     ? await checkCoupon(couponCode, sellable, subtotal, user)
     : null;
+  const interState = state ? state !== site.address.state : null;
   const totals = orderTotals(
     sellable.map((l) => ({
       ...l,
       eligible: coupon?.ok ? coupon.applies(l) : false,
     })),
-    { coupon: coupon?.ok ? coupon.doc : null },
+    { coupon: coupon?.ok ? coupon.doc : null, interState },
   );
+  const shipping = shippingCharge(totals.total, site);
 
   return {
     lines: lines.map((l) => {
@@ -94,20 +103,34 @@ export async function priceCart(items, couponCode, user = null) {
         (x) => x.productId === l.productId && x.sku === l.sku,
       );
       const { brandId, categoryTrail, ...shown } = l;
-      return t ? { ...shown, lineTotal: t.lineTotal } : shown;
+      return t
+        ? {
+            ...shown,
+            lineTotal: t.lineTotal,
+            discount: t.discount,
+            taxable: t.taxable,
+            gst: t.gst,
+          }
+        : shown;
     }),
     coupon: coupon
       ? {
           code: coupon.code,
           ok: coupon.ok,
           message: coupon.message,
+          ...(coupon.ok && { ...coupon.doc }),
         }
       : null,
+    interState,
     subtotal: totals.subtotal,
     discount: totals.discount,
     taxable: totals.taxable,
     gst: totals.gst,
-    total: totals.total,
+    cgst: totals.cgst,
+    sgst: totals.sgst,
+    igst: totals.igst,
+    shipping,
+    total: totals.total + shipping,
     count: sellable.reduce((s, l) => s + l.qty, 0),
   };
 }
