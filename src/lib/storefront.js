@@ -1,0 +1,316 @@
+import mongoose from "mongoose";
+import { cacheLife, cacheTag } from "next/cache";
+import { BRANDS_TAG, CATEGORIES_TAG, PRODUCTS_TAG } from "@/lib/catalog";
+import { connectDB, isDbConfigured } from "@/lib/db";
+import Brand from "@/models/Brand";
+import Category from "@/models/Category";
+import Product from "@/models/Product";
+
+// Storefront reads. Everything here is cached and expired by the admin's
+// updateTag calls, so pages stay fast and change as soon as the admin saves.
+
+export const PER_PAGE = 24;
+
+const oid = (id) => new mongoose.Types.ObjectId(id);
+const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Categories shown in the store: switched on, with every category above them on.
+export async function getStoreCategories() {
+  "use cache";
+  cacheLife("max");
+  cacheTag(CATEGORIES_TAG);
+  if (!isDbConfigured()) return [];
+  await connectDB();
+
+  const all = await Category.find()
+    .sort({ sortOrder: 1, name: 1 })
+    .select(
+      "name path level parent ancestors isActive image description specFields",
+    )
+    .lean();
+  const active = new Set(
+    all.filter((c) => c.isActive).map((c) => String(c._id)),
+  );
+  return all
+    .filter(
+      (c) =>
+        active.has(String(c._id)) &&
+        c.ancestors.every((a) => active.has(String(a))),
+    )
+    .map((c) => ({
+      id: String(c._id),
+      name: c.name,
+      path: c.path,
+      level: c.level,
+      parent: c.parent ? String(c.parent) : null,
+      ancestors: c.ancestors.map(String),
+      image: c.image?.url ?? null,
+      description: c.description ?? "",
+      specFields: (c.specFields ?? []).map((f) => ({
+        key: f.key,
+        label: f.label,
+        unit: f.unit ?? "",
+        type: f.type,
+        filterable: Boolean(f.filterable),
+      })),
+    }));
+}
+
+// Brands switched on in the admin.
+export async function getStoreBrands() {
+  "use cache";
+  cacheLife("max");
+  cacheTag(BRANDS_TAG);
+  if (!isDbConfigured()) return [];
+  await connectDB();
+  const brands = await Brand.find({ isActive: { $ne: false } })
+    .sort({ name: 1 })
+    .select("name slug logo")
+    .lean();
+  return brands.map((b) => ({
+    id: String(b._id),
+    name: b.name,
+    slug: b.slug,
+    logo: b.logo?.url ?? null,
+  }));
+}
+
+// The rule for a product being on sale: switched on, at least one priced model,
+// its brand on and every category in its trail on.
+async function visibleMatch() {
+  const [categories, brands] = await Promise.all([
+    getStoreCategories(),
+    getStoreBrands(),
+  ]);
+  const shownCats = categories.map((c) => oid(c.id));
+  return {
+    isEnabled: true,
+    isPurchasable: true,
+    brand: { $in: brands.map((b) => oid(b.id)) },
+    // The product's own category must be shown; categories above it are then shown too.
+    category: { $in: shownCats },
+  };
+}
+
+// Spec fields a listing can filter on: those of the category and the ones above it.
+export function filterableSpecs(category, categories) {
+  if (!category) return [];
+  const byId = new Map(categories.map((c) => [c.id, c]));
+  const fields = new Map();
+  for (const id of [...category.ancestors, category.id]) {
+    for (const f of byId.get(id)?.specFields ?? []) {
+      fields.delete(f.key);
+      if (f.filterable) fields.set(f.key, f);
+    }
+  }
+  return [...fields.values()];
+}
+
+const SORT_STAGES = {
+  featured: { salesCount: -1, title: 1, _id: 1 },
+  relevance: { score: -1, salesCount: -1, title: 1, _id: 1 },
+  "price-asc": { minPrice: 1, title: 1, _id: 1 },
+  "price-desc": { minPrice: -1, title: 1, _id: 1 },
+  newest: { createdAt: -1, _id: 1 },
+};
+
+// One page of products plus the counts the filters show. `opts` is plain data
+// (see parseCatalogParams) so the result can be cached per filter combination.
+export async function listProducts(opts) {
+  "use cache";
+  cacheLife("max");
+  cacheTag(PRODUCTS_TAG, CATEGORIES_TAG, BRANDS_TAG);
+  const empty = { items: [], total: 0, brands: [], children: [], price: null };
+  if (!isDbConfigured()) return { ...empty, specs: {} };
+  await connectDB();
+
+  const [visible, brands, categories] = await Promise.all([
+    visibleMatch(),
+    getStoreBrands(),
+    getStoreCategories(),
+  ]);
+  const base = { ...visible };
+  if (opts.categoryId) base.categoryTrail = oid(opts.categoryId);
+
+  let score = null;
+  if (opts.q) {
+    const rx = new RegExp(escapeRegex(opts.q), "i");
+    const brandIds = brands
+      .filter((b) => rx.test(b.name))
+      .map((b) => oid(b.id));
+    const catIds = categories
+      .filter((c) => rx.test(c.name))
+      .map((c) => oid(c.id));
+    base.$or = [
+      { title: rx },
+      { "variants.sku": rx },
+      { shortDescription: rx },
+      { brand: { $in: brandIds } },
+      { categoryTrail: { $in: catIds } },
+    ];
+    // Model-number matches first, then name, then the rest.
+    const has = (field) => ({
+      $cond: [{ $regexMatch: { input: field, regex: rx } }, 1, 0],
+    });
+    score = {
+      $add: [
+        {
+          $multiply: [
+            3,
+            {
+              $cond: [
+                {
+                  $gt: [
+                    {
+                      $size: {
+                        $filter: {
+                          input: "$variants",
+                          cond: {
+                            $regexMatch: { input: "$$this.sku", regex: rx },
+                          },
+                        },
+                      },
+                    },
+                    0,
+                  ],
+                },
+                1,
+                0,
+              ],
+            },
+          ],
+        },
+        { $multiply: [2, has("$title")] },
+      ],
+    };
+  }
+
+  // Each filter, so a filter's own counts can ignore it (picking a brand
+  // still shows how many products the other brands have).
+  const filters = {};
+  const brandIds = brands
+    .filter((b) => opts.brands.includes(b.slug))
+    .map((b) => oid(b.id));
+  if (brandIds.length) filters.brand = { brand: { $in: brandIds } };
+  if (opts.min != null || opts.max != null) {
+    filters.price = {
+      minPrice: {
+        ...(opts.min != null ? { $gte: opts.min } : {}),
+        ...(opts.max != null ? { $lte: opts.max } : {}),
+      },
+    };
+  }
+  if (opts.inStock) filters.stock = { inStock: true };
+  const category = categories.find((c) => c.id === opts.categoryId);
+  const specFields = filterableSpecs(category, categories);
+  for (const f of specFields) {
+    const values = opts.specs[f.key] ?? [];
+    if (!values.length) continue;
+    const typed =
+      f.type === "number"
+        ? values.map(Number).filter((n) => Number.isFinite(n))
+        : values;
+    filters[`spec:${f.key}`] = { [`specs.${f.key}`]: { $in: typed } };
+  }
+  const except = (skip) => ({
+    $and: [
+      {},
+      ...Object.entries(filters)
+        .filter(([k]) => k !== skip)
+        .map(([, v]) => v),
+    ],
+  });
+
+  const sort =
+    SORT_STAGES[opts.sort === "relevance" && !score ? "featured" : opts.sort] ??
+    SORT_STAGES.featured;
+  const facet = {
+    items: [
+      { $match: except() },
+      ...(score ? [{ $addFields: { score } }] : []),
+      { $sort: sort },
+      { $skip: (opts.page - 1) * PER_PAGE },
+      { $limit: PER_PAGE },
+      {
+        $project: {
+          title: 1,
+          slug: 1,
+          brand: 1,
+          shortDescription: 1,
+          minPrice: 1,
+          maxPrice: 1,
+          inStock: 1,
+          image: { $first: "$images" },
+          models: {
+            $filter: {
+              input: "$variants",
+              cond: {
+                $and: ["$$this.isEnabled", { $gt: ["$$this.price", 0] }],
+              },
+            },
+          },
+        },
+      },
+    ],
+    total: [{ $match: except() }, { $count: "n" }],
+    brands: [
+      { $match: except("brand") },
+      { $group: { _id: "$brand", n: { $sum: 1 } } },
+    ],
+    children: [
+      { $match: except() },
+      { $unwind: "$categoryTrail" },
+      { $group: { _id: "$categoryTrail", n: { $sum: 1 } } },
+    ],
+    price: [
+      { $match: except("price") },
+      {
+        $group: {
+          _id: null,
+          min: { $min: "$minPrice" },
+          max: { $max: "$minPrice" },
+        },
+      },
+    ],
+  };
+  for (const f of specFields) {
+    facet[`spec_${f.key}`] = [
+      { $match: except(`spec:${f.key}`) },
+      { $match: { [`specs.${f.key}`]: { $exists: true, $nin: [null, ""] } } },
+      { $group: { _id: `$specs.${f.key}`, n: { $sum: 1 } } },
+      { $sort: { _id: 1 } },
+    ];
+  }
+
+  const [r] = await Product.aggregate([{ $match: base }, { $facet: facet }]);
+  const brandById = new Map(brands.map((b) => [b.id, b]));
+  return {
+    items: r.items.map((p) => ({
+      id: String(p._id),
+      title: p.title,
+      slug: p.slug,
+      brand: brandById.get(String(p.brand))?.name ?? "",
+      shortDescription: p.shortDescription ?? "",
+      minPrice: p.minPrice,
+      maxPrice: p.maxPrice,
+      inStock: p.inStock,
+      image: p.image?.url ?? null,
+      imageAlt: p.image?.alt || p.title,
+      modelCount: p.models.length,
+      firstSku: p.models[0]?.sku ?? "",
+    })),
+    total: r.total[0]?.n ?? 0,
+    brands: r.brands
+      .map((b) => ({ ...brandById.get(String(b._id)), n: b.n }))
+      .filter((b) => b.slug)
+      .sort((a, b) => a.name.localeCompare(b.name)),
+    children: r.children.map((c) => ({ id: String(c._id), n: c.n })),
+    price: r.price[0] ? { min: r.price[0].min, max: r.price[0].max } : null,
+    specs: Object.fromEntries(
+      specFields.map((f) => [
+        f.key,
+        r[`spec_${f.key}`].map((v) => ({ value: String(v._id), n: v.n })),
+      ]),
+    ),
+  };
+}

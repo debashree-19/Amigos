@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/ui/Icon";
+import CloseOnNavigate from "./CloseOnNavigate";
 
 // "Shop by Categories": first-level categories on the left, the hovered one's
 // second-level categories on the right.
@@ -11,11 +11,6 @@ export default function CategoryMegaMenu({ categories }) {
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState(categories[0]?.id);
   const rootRef = useRef(null);
-  const pathname = usePathname();
-
-  // Close on navigation.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: pathname is the trigger, not a value used inside
-  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -34,6 +29,7 @@ export default function CategoryMegaMenu({ categories }) {
 
   return (
     <div ref={rootRef} className="relative">
+      <CloseOnNavigate onNavigate={() => setOpen(false)} />
       <button
         type="button"
         aria-expanded={open}

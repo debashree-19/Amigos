@@ -2,15 +2,29 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import Icon from "@/components/ui/Icon";
 import { NAV_LINKS } from "./nav-links";
 
 const linkClass = (active) =>
   `font-label text-label-lg transition-colors ${active ? "text-secondary" : "text-on-surface hover:text-secondary"}`;
 
+// The current path is request data, so it is read inside <Suspense>; the
+// fallback is the same navbar with nothing highlighted.
+function CurrentNav({ categories }) {
+  return <Links categories={categories} pathname={usePathname()} />;
+}
+
 // Desktop navbar: Home · Products ▾ · About Us · Contact Us · Chamber.
 export default function MainNav({ categories }) {
-  const pathname = usePathname();
+  return (
+    <Suspense fallback={<Links categories={categories} pathname="" />}>
+      <CurrentNav categories={categories} />
+    </Suspense>
+  );
+}
+
+function Links({ categories, pathname }) {
   const inProducts =
     pathname.startsWith("/products") || pathname.startsWith("/category");
 

@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Icon from "@/components/ui/Icon";
+import CloseOnNavigate from "./CloseOnNavigate";
 import { NAV_LINKS } from "./nav-links";
 
 const rowClass =
@@ -14,10 +14,6 @@ const rowClass =
 // `account` is the server-rendered login/account block for the drawer footer.
 export default function MobileMenu({ categories, account }) {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: pathname is the trigger, not a value used inside
-  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -28,6 +24,7 @@ export default function MobileMenu({ categories, account }) {
 
   return (
     <>
+      <CloseOnNavigate onNavigate={() => setOpen(false)} />
       <button
         type="button"
         aria-label="Open menu"
