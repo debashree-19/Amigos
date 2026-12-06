@@ -29,7 +29,7 @@ const sourceCodePro = Source_Code_Pro({
 const unbounded = Unbounded({
   variable: "--font-unbounded",
   subsets: ["latin"],
-  weight: ["700"],
+  weight: ["600"],
   preload: false,
 });
 

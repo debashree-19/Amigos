@@ -183,8 +183,10 @@ export default async function Home() {
         </section>
       )}
 
+      <Marquee />
+
       {brands.length > 0 && (
-        <section className="bg-surface border-y border-outline-variant/60 py-section">
+        <section className="bg-surface border-b border-outline-variant/60 py-section">
           <div className="max-w-7xl mx-auto px-page-margin">
             <SectionHeading
               eyebrow="Our Brands"
@@ -236,8 +238,6 @@ export default async function Home() {
           </div>
         </section>
       )}
-
-      <Marquee />
 
       {/* Expert help band. */}
       <section className="max-w-7xl mx-auto px-page-margin py-section">
