@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import BuyAgainButton from "@/components/shop/account/BuyAgainButton";
+import VerifyEmailNotice from "@/components/shop/account/VerifyEmailNotice";
 import Icon from "@/components/ui/Icon";
 import { requireUser } from "@/lib/auth-guards";
 import { connectDB } from "@/lib/db";
@@ -117,6 +118,15 @@ async function Account({ searchParams }) {
           </dl>
         </div>
       </section>
+
+      {!user.emailVerified && (
+        <div className="max-w-7xl mx-auto px-page-margin pt-section">
+          <VerifyEmailNotice
+            email={user.email}
+            reason="You'll need to verify it before placing an order."
+          />
+        </div>
+      )}
 
       <section className="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
         <div className="lg:col-span-8 flex flex-col gap-gutter-md">

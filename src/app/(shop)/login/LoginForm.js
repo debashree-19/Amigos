@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useActionState } from "react";
 import FormAlert from "@/components/shop/FormAlert";
+import FormNotice from "@/components/shop/FormNotice";
 import SubmitButton from "@/components/ui/SubmitButton";
 import TextField from "@/components/ui/TextField";
 import { loginAction } from "../auth-actions";
 
 export default function LoginForm() {
-  const callbackUrl = useSearchParams().get("callbackUrl") ?? "";
+  const params = useSearchParams();
+  const callbackUrl = params.get("callbackUrl") ?? "";
   const [state, formAction] = useActionState(loginAction, {});
 
   return (
@@ -19,6 +21,9 @@ export default function LoginForm() {
       noValidate
     >
       <FormAlert message={state.error} />
+      {!state.error && params.get("reset") === "1" && (
+        <FormNotice message="Your password has been changed. Log in with your new password." />
+      )}
       <input type="hidden" name="callbackUrl" value={callbackUrl} />
       <TextField
         label="Email"
@@ -37,6 +42,12 @@ export default function LoginForm() {
         required
         error={state.fields?.password}
       />
+      <Link
+        href="/forgot-password"
+        className="-mt-gutter-xs self-end font-label text-label-lg text-secondary hover:text-primary"
+      >
+        Forgot password?
+      </Link>
       <SubmitButton pendingText="Logging in...">Login</SubmitButton>
       <p className="font-body text-body-md text-on-surface-variant text-center">
         New here?{" "}

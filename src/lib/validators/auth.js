@@ -2,6 +2,16 @@ import { z } from "zod";
 
 const email = z.email("Enter a valid email address").trim().toLowerCase();
 
+// bcrypt only uses the first 72 bytes of a password.
+const password = z
+  .string()
+  .min(8, "Use at least 8 characters")
+  .max(72, "Use at most 72 characters");
+const passwordsMatch = [
+  (d) => d.password === d.confirmPassword,
+  { path: ["confirmPassword"], message: "Passwords do not match" },
+];
+
 export const loginSchema = z.object({
   email,
   password: z.string().min(1, "Enter your password"),
@@ -24,17 +34,16 @@ export const registerSchema = z
       )
       .optional()
       .or(z.literal("")),
-    // bcrypt only uses the first 72 bytes of a password.
-    password: z
-      .string()
-      .min(8, "Use at least 8 characters")
-      .max(72, "Use at most 72 characters"),
+    password,
     confirmPassword: z.string(),
   })
-  .refine((d) => d.password === d.confirmPassword, {
-    path: ["confirmPassword"],
-    message: "Passwords do not match",
-  });
+  .refine(...passwordsMatch);
+
+export const forgotPasswordSchema = z.object({ email });
+
+export const resetPasswordSchema = z
+  .object({ password, confirmPassword: z.string() })
+  .refine(...passwordsMatch);
 
 // Field errors as { field: "first message" } for showing under inputs.
 export function fieldErrors(zodError) {

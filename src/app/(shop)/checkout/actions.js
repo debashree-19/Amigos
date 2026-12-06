@@ -60,6 +60,8 @@ const CartSchema = z.object({
 // checked again here; stock and the coupon are only taken once payment succeeds.
 export async function placeOrder(_prev, formData) {
   const user = await requireUser("/checkout");
+  if (!user.emailVerified)
+    return { error: "Please verify your email before placing an order." };
   const values = Object.fromEntries(
     Object.keys(CheckoutSchema.shape).map((k) => [
       k,

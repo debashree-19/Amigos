@@ -14,15 +14,19 @@ export const getCurrentUser = cache(async () => {
   if (!session?.user?.id) return null;
   await connectDB();
   const user = await User.findById(session.user.id)
-    .select("name email role phone isBlocked")
+    .select("name email role phone isBlocked emailVerified passwordChangedAt")
     .lean();
   if (!user || user.isBlocked) return null;
+  // Signed in before the password was last reset: that login has ended.
+  if (user.passwordChangedAt && session.signedInAt < user.passwordChangedAt)
+    return null;
   return {
     id: String(user._id),
     name: user.name,
     email: user.email,
     role: user.role,
     phone: user.phone ?? "",
+    emailVerified: Boolean(user.emailVerified),
   };
 });
 

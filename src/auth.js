@@ -61,18 +61,23 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
-    // The JWT is only built from the database at sign-in. Role changes and blocks
-    // are enforced on the server by requireUser()/requireAdmin(), which re-read the user.
+    // The JWT is only built from the database at sign-in. Role changes, blocks
+    // and password resets are enforced on the server by requireUser()/
+    // requireAdmin(), which re-read the user. signedInAt stays fixed for the
+    // life of the login (unlike iat, which renews), so a password reset can
+    // end logins made before it.
     jwt({ token, user }) {
       if (user) {
         token.id = user.id;
         token.role = user.role;
+        token.signedInAt = Date.now();
       }
       return token;
     },
     session({ session, token }) {
       session.user.id = token.id;
       session.user.role = token.role;
+      session.signedInAt = token.signedInAt ?? 0;
       return session;
     },
   },

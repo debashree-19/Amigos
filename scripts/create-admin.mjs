@@ -1,9 +1,16 @@
-// Creates an admin account, or promotes an existing account to admin.
+// Admin accounts are managed only here (or by editing role in the database),
+// never in the admin panel.
 //
 //   npm run create-admin -- --email you@example.com --name "Your Name"
+//       Creates an admin, or makes an existing account an admin. You are asked
+//       for the password (typing is hidden); for an existing account, press
+//       Enter to keep its current password.
+//   npm run create-admin -- --list
+//       Lists the admin accounts.
+//   npm run create-admin -- --remove --email them@example.com
+//       Makes an admin a customer again. Their admin access ends at once.
 //
-// You are asked for the password (typing is hidden). For an existing account,
-// press Enter at the prompt to keep its current password.
+// Admins made here count as having a verified email.
 
 import readline from "node:readline";
 import bcrypt from "bcryptjs";
@@ -37,17 +44,52 @@ function askHidden(question) {
   });
 }
 
+const flag = (name) => process.argv.includes(`--${name}`);
 const email = arg("email")?.trim().toLowerCase();
 const name = arg("name")?.trim();
+
+await connectDB();
+
+if (flag("list")) {
+  const admins = await User.find({ role: "admin" })
+    .sort({ createdAt: 1 })
+    .select("name email isBlocked")
+    .lean();
+  if (!admins.length) console.log("No admin accounts.");
+  for (const a of admins)
+    console.log(`${a.email}  ${a.name}${a.isBlocked ? "  (blocked)" : ""}`);
+  await mongoose.disconnect();
+  process.exit(0);
+}
+
 if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
   console.error(
-    'Usage: npm run create-admin -- --email you@example.com --name "Your Name"',
+    [
+      'Usage: npm run create-admin -- --email you@example.com --name "Your Name"',
+      "       npm run create-admin -- --list",
+      "       npm run create-admin -- --remove --email them@example.com",
+    ].join("\n"),
   );
   process.exit(1);
 }
 
-await connectDB();
 const existing = await User.findOne({ email });
+
+if (flag("remove")) {
+  if (existing?.role !== "admin") {
+    console.error(`${email} is not an admin.`);
+    process.exit(1);
+  }
+  if ((await User.countDocuments({ role: "admin" })) === 1) {
+    console.error("This is the only admin. Add another admin first.");
+    process.exit(1);
+  }
+  existing.role = "user";
+  await existing.save();
+  console.log(`${email} is now a customer. Their admin access has ended.`);
+  await mongoose.disconnect();
+  process.exit(0);
+}
 
 const password = await askHidden(
   existing
@@ -69,8 +111,12 @@ if (!existing || password) {
 if (existing) {
   existing.role = "admin";
   existing.isBlocked = false;
+  existing.emailVerified ??= new Date();
   if (name) existing.name = name;
-  if (password) existing.passwordHash = await bcrypt.hash(password, 12);
+  if (password) {
+    existing.passwordHash = await bcrypt.hash(password, 12);
+    existing.passwordChangedAt = new Date();
+  }
   await existing.save();
   console.log(
     `${email} is now an admin${password ? " (password updated)" : ""}.`,
@@ -87,6 +133,7 @@ if (existing) {
     email,
     role: "admin",
     passwordHash: await bcrypt.hash(password, 12),
+    emailVerified: new Date(),
   });
   console.log(`Admin account created for ${email}.`);
 }

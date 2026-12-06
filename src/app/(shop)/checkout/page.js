@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import VerifyEmailNotice from "@/components/shop/account/VerifyEmailNotice";
 import CheckoutForm from "@/components/shop/cart/CheckoutForm";
 import CheckoutSteps from "@/components/shop/cart/CheckoutSteps";
 import { requireUser } from "@/lib/auth-guards";
@@ -27,6 +28,16 @@ export default function CheckoutPage() {
 
 async function Checkout() {
   const user = await requireUser("/checkout");
+  if (!user.emailVerified) {
+    return (
+      <div className="max-w-3xl mx-auto px-page-margin py-section">
+        <VerifyEmailNotice
+          email={user.email}
+          reason="Before you place an order, please confirm your email address, so your order confirmation and GST invoice reach you."
+        />
+      </div>
+    );
+  }
   // Start from the address on the customer's last order, if any.
   await connectDB();
   const last = await Order.findOne({ user: user.id })

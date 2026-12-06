@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { logoutAction } from "@/app/(shop)/auth-actions";
 import Icon from "@/components/ui/Icon";
-import { getSession } from "@/lib/session";
+import { getCurrentUser } from "@/lib/auth-guards";
 
 const linkClass = "hover:text-secondary transition-colors";
 
 // Reads the session cookie, so it must render inside <Suspense> (Cache Components).
-// Uses the session only for display; protected pages re-check the user on the server.
+// Uses the database user, so a blocked account or a login ended by a password
+// reset shows as logged out.
 export default async function HeaderAccount() {
-  const user = (await getSession())?.user;
+  const user = await getCurrentUser();
 
   if (!user) return <LoggedOutLinks />;
 
@@ -60,7 +61,7 @@ export function LoggedOutLinks() {
 
 // Footer of the mobile drawer.
 export async function MobileAccount() {
-  const user = (await getSession())?.user;
+  const user = await getCurrentUser();
   const button =
     "flex-1 text-center px-gutter-md py-gutter-sm rounded font-label text-label-lg";
 

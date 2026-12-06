@@ -10,7 +10,7 @@ import { requireAdmin } from "@/lib/auth-guards";
 import { connectDB } from "@/lib/db";
 import { formatDate } from "@/lib/format";
 import User from "@/models/User";
-import { toggleUserBlocked, toggleUserRole } from "./actions";
+import { toggleUserBlocked } from "./actions";
 
 export const metadata = { title: "Users" };
 
@@ -179,35 +179,16 @@ async function UserTable({ searchParams }) {
                     )}
                   </td>
                   <td className={table.td}>
-                    <div className="flex flex-col items-start gap-1">
-                      <Badge tone={isAdmin ? "warning" : "neutral"}>
-                        {isAdmin ? "Admin" : "Customer"}
-                      </Badge>
-                      {!isMe && (
-                        <RowAction
-                          action={toggleUserRole.bind(null, id)}
-                          confirm={
-                            isAdmin
-                              ? `Remove admin access from ${u.name}? They become a customer.`
-                              : `Make ${u.name} an admin? They will be able to change everything in this admin panel.`
-                          }
-                          label={
-                            isAdmin
-                              ? `Make ${u.name} a customer`
-                              : `Make ${u.name} an admin`
-                          }
-                          className="font-label text-label-sm text-primary hover:text-secondary underline-offset-2 hover:underline"
-                        >
-                          {isAdmin ? "Make customer" : "Make admin"}
-                        </RowAction>
-                      )}
-                    </div>
+                    <Badge tone={isAdmin ? "warning" : "neutral"}>
+                      {isAdmin ? "Admin" : "Customer"}
+                    </Badge>
                   </td>
                   <td className={`${table.td} whitespace-nowrap`}>
                     {formatDate(u.createdAt)}
                   </td>
                   <td className={table.td}>
-                    {isMe ? (
+                    {/* Admins are managed in the database, not here. */}
+                    {isAdmin ? (
                       <span className="font-body text-body-sm text-on-surface-variant">
                         —
                       </span>

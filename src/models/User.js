@@ -33,6 +33,8 @@ const UserSchema = new Schema(
     addresses: [AddressSchema],
     isBlocked: { type: Boolean, default: false },
     emailVerified: { type: Date, default: null },
+    // Logins made before this stop working (set when the password is reset).
+    passwordChangedAt: { type: Date, default: null },
   },
   { timestamps: true },
 );
