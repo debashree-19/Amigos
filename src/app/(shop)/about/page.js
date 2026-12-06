@@ -2,11 +2,7 @@ import Link from "next/link";
 import Icon from "@/components/ui/Icon";
 import { site } from "@/config/site";
 import { imageUrl } from "@/lib/image-url";
-import {
-  getHomeCategories,
-  getStoreCategories,
-  getStoreProduct,
-} from "@/lib/storefront";
+import { getHomeCategories, getStoreCategories } from "@/lib/storefront";
 
 // About Us. Text from the client's "ABOUT US GLOBAL" document; layout from
 // design/aboutus.jpeg in the site's colours. Photos are product photos from
@@ -75,9 +71,6 @@ const REASONS = [
   },
 ];
 
-// The hero photo; the oscilloscopes category photo is used if it's off sale.
-const HERO_PRODUCT = "rigol-dho4000-series-digital-oscilloscope";
-
 // "Meet Our Leaders": the directors' messages, word for word from the client's
 // "directors message 1" and "2" documents. `photo` is a portrait URL; until
 // the client sends real portraits each leader gets a name card instead.
@@ -119,10 +112,9 @@ const LEADERS = [
 ];
 
 export default async function AboutPage() {
-  const [photos, categories, heroProduct] = await Promise.all([
+  const [photos, categories] = await Promise.all([
     getHomeCategories(),
     getStoreCategories(),
-    getStoreProduct(HERO_PRODUCT),
   ]);
   const photoOf = (name) => photos.find((c) => c.name === name)?.image ?? null;
   const hrefOf = (name) => {
@@ -132,30 +124,50 @@ export default async function AboutPage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-surface-container-low">
-        <div className="max-w-7xl mx-auto px-page-margin pt-section pb-24 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div className="lg:col-span-6 flex flex-col items-start gap-gutter-md">
-            <span className="px-gutter-md py-gutter-xs rounded-md bg-primary text-on-primary font-headline text-title-lg uppercase tracking-wide">
+      {/* Hero: the navbar floats over the top of the banner photo */}
+      <section className="relative isolate overflow-hidden bg-primary -mt-(--header-h)">
+        <picture className="absolute inset-0 -z-10">
+          <source
+            media="(max-width: 639px)"
+            srcSet="/banner/about-us-mobile.webp"
+          />
+          <source
+            media="(max-width: 1279px)"
+            srcSet="/banner/about-us-md.webp"
+          />
+          <img
+            src="/banner/about-us.webp"
+            alt=""
+            fetchPriority="high"
+            className="w-full h-full object-cover object-right"
+          />
+        </picture>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-linear-to-b from-primary/90 via-primary/75 to-primary/20 sm:bg-linear-to-r sm:from-primary/70 sm:via-primary/25 sm:to-transparent sm:to-60%"
+        />
+        <div className="max-w-7xl mx-auto px-page-margin pt-[calc(var(--header-h)+3rem)] pb-28 sm:pb-32 lg:pb-40 lg:pt-[calc(var(--header-h)+5rem)]">
+          <div className="max-w-2xl flex flex-col items-start gap-gutter-md">
+            <span className="px-gutter-md py-gutter-xs rounded-md bg-secondary text-on-secondary font-headline text-title-lg uppercase tracking-wide">
               About Us
             </span>
             <h1 className="font-display text-display-lg-mobile lg:text-display-lg">
-              <span className="block text-primary">
+              <span className="block text-white">
                 A New Identity. A Stronger Vision.
               </span>
-              <span className="block text-secondary">
+              <span className="block text-tertiary">
                 A Commitment to Trust.
               </span>
             </h1>
             <span
               aria-hidden="true"
-              className="w-24 h-1 rounded-full bg-primary"
+              className="w-24 h-1 rounded-full bg-white"
             />
-            <p className="font-body text-[17px] leading-7 text-on-surface max-w-prose">
+            <p className="font-body text-[17px] leading-7 text-white/90 max-w-prose">
               Every successful business is built on trust, dedication and the
               desire to make a difference.
             </p>
-            <p className="font-label text-label-lg text-secondary uppercase tracking-wider">
+            <p className="font-label text-label-lg text-tertiary uppercase tracking-wider">
               Together we thrive!
             </p>
             <a
@@ -165,15 +177,6 @@ export default async function AboutPage() {
               Explore Our Story
               <Icon name="arrow_forward" className="text-title-md" />
             </a>
-          </div>
-          <div className="lg:col-span-6">
-            <Photo
-              src={heroProduct?.images[0]?.url ?? photoOf("Oscilloscopes")}
-              icon="monitoring"
-              className="aspect-[4/3] bg-surface shadow-lg"
-              width={900}
-              priority
-            />
           </div>
         </div>
         <Wave />
