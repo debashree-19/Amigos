@@ -2,6 +2,7 @@ import {
   Afacad_Flux,
   Instrument_Sans,
   Source_Code_Pro,
+  Unbounded,
 } from "next/font/google";
 import { site } from "@/config/site";
 import "./globals.css";
@@ -24,6 +25,14 @@ const sourceCodePro = Source_Code_Pro({
   weight: ["600"],
 });
 
+// Only the home page marquee uses it, so other pages don't preload it.
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
+  subsets: ["latin"],
+  weight: ["700"],
+  preload: false,
+});
+
 export const metadata = {
   title: {
     default: `${site.name} | ${site.tagline}`,
@@ -36,7 +45,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${afacadFlux.variable} ${instrumentSans.variable} ${sourceCodePro.variable} h-full antialiased`}
+      className={`${afacadFlux.variable} ${instrumentSans.variable} ${sourceCodePro.variable} ${unbounded.variable} h-full antialiased`}
     >
       <head>
         {/* Icon font used throughout the designs; next/font does not ship Material Symbols. */}

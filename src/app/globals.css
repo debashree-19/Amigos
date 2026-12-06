@@ -36,6 +36,7 @@
   --font-body: var(--font-instrument-sans), sans-serif;
   --font-label: var(--font-instrument-sans), sans-serif;
   --font-mono: var(--font-source-code-pro), monospace;
+  --font-marquee: var(--font-unbounded), sans-serif;
 
   --text-display-lg: 44px;
   --text-display-lg--line-height: 50px;
@@ -94,6 +95,17 @@
   /* Home page sliders: the 5-second progress bar and the slow zoom on a slide. */
   --animate-slide-progress: slide-progress 5s linear forwards;
   --animate-ken-burns: ken-burns 8s ease-out forwards;
+  /* Home page marquee rows; each row holds its words twice and slides by one copy. */
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-marquee-reverse: marquee 50s linear infinite reverse;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
   @keyframes slide-progress {
     from {
       transform: scaleX(0);
@@ -110,6 +122,15 @@
       transform: scale(1);
     }
   }
+}
+
+/* Letters drawn as an orange outline (home page marquee). The stroke is
+   painted under a fill in the band's colour, which hides the lines where a
+   letter's shapes overlap; half of it shows, so the outline is 1.5px. */
+@utility hollow-text {
+  color: var(--color-surface);
+  -webkit-text-stroke: 3px var(--color-secondary);
+  paint-order: stroke fill;
 }
 
 /* Sideways scrolling rows (home page carousels) without a visible scrollbar. */

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Carousel from "@/components/shop/home/Carousel";
 import HeroSlider from "@/components/shop/home/HeroSlider";
+import Marquee from "@/components/shop/home/Marquee";
 import ProductCard from "@/components/shop/ProductCard";
 import Icon from "@/components/ui/Icon";
 import { site } from "@/config/site";
@@ -235,6 +236,8 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      <Marquee />
 
       {/* Expert help band. */}
       <section className="max-w-7xl mx-auto px-page-margin py-section">
