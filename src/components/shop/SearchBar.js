@@ -11,14 +11,20 @@ const MIN_CHARS = 2;
 
 // Header search. As you type, matching products and categories drop down
 // underneath; ↑/↓ move through them, Enter opens one (or searches), Esc closes.
-export default function SearchBar() {
+export default function SearchBar({ autoFocus = false }) {
   const router = useRouter();
   const listId = useId();
   const rootRef = useRef(null);
+  const inputRef = useRef(null);
   const [q, setQ] = useState("");
   const [data, setData] = useState(null);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
+
+  // Focus on mount when the search is opened from the navbar button.
+  useEffect(() => {
+    if (autoFocus) inputRef.current?.focus();
+  }, [autoFocus]);
 
   const term = q.trim();
   useEffect(() => {
@@ -99,6 +105,7 @@ export default function SearchBar() {
         className="flex items-center w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-xs focus-within:border-secondary focus-within:bg-surface transition-colors"
       >
         <input
+          ref={inputRef}
           name="q"
           type="search"
           value={q}

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import CartLink from "@/components/shop/cart/CartLink";
-import Icon from "@/components/ui/Icon";
 import { site } from "@/config/site";
 import { getActiveBrandNames, getNavCategories } from "@/lib/catalog";
 import CategoryMegaMenu from "./CategoryMegaMenu";
@@ -10,13 +9,14 @@ import HeaderAccount, {
   MobileAccount,
   MobileLoggedOut,
 } from "./HeaderAccount";
+import HeaderShell from "./HeaderShell";
 import Logo from "./Logo";
 import MainNav from "./MainNav";
 import MobileMenu from "./MobileMenu";
-import SearchBar from "./SearchBar";
+import SearchToggle from "./SearchToggle";
 
 const iconButton =
-  "relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface text-on-surface hover:border-secondary hover:text-secondary transition-colors";
+  "relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-white/70 text-on-surface hover:border-secondary hover:text-secondary hover:bg-white transition-colors";
 
 export default async function Header() {
   const [categories, brands] = await Promise.all([
@@ -36,6 +36,12 @@ export default async function Header() {
               ? `Free insured shipping on orders above ₹${site.freeShippingThresholdInr.toLocaleString("en-IN")} · `
               : ""}
             GST tax invoice with every order
+            {brands.length > 0 && (
+              <span className="hidden md:inline">
+                {" "}
+                · Distributor of {brands.join(" · ")}
+              </span>
+            )}
           </p>
           <div className="hidden sm:flex items-center gap-gutter-md font-label text-label-sm">
             <Link
@@ -57,48 +63,37 @@ export default async function Header() {
         </div>
       </div>
 
-      <header className="bg-surface border-b border-outline-variant sticky top-0 z-30 shadow-sm">
-        <div className="max-w-7xl mx-auto px-page-margin py-gutter-md grid grid-cols-12 items-center gap-gutter-md">
-          <div className="col-span-6 lg:col-span-3 flex items-center gap-gutter-sm">
-            <MobileMenu
-              categories={categories}
-              account={
-                <Suspense fallback={<MobileLoggedOut />}>
-                  <MobileAccount />
-                </Suspense>
-              }
-            />
-            <Logo />
-          </div>
-          <div className="col-span-12 lg:col-span-6 order-3 lg:order-2">
-            <SearchBar />
-          </div>
-          <div className="col-span-6 lg:col-span-3 order-2 lg:order-3 flex items-center justify-end gap-gutter-md">
-            <Suspense fallback={<LoggedOutLinks />}>
-              <HeaderAccount />
-            </Suspense>
-            <CartLink className={iconButton} />
-          </div>
+      <HeaderShell>
+        <div className="flex items-center gap-gutter-sm">
+          <MobileMenu
+            categories={categories}
+            account={
+              <Suspense fallback={<MobileLoggedOut />}>
+                <MobileAccount />
+              </Suspense>
+            }
+          />
+          <Logo className="h-8 sm:h-10" />
         </div>
 
         <nav
           aria-label="Main"
-          className="hidden lg:block bg-surface-container-low border-t border-outline-variant"
+          className="hidden xl:flex items-center gap-gutter-xl"
         >
-          <div className="max-w-7xl mx-auto px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-md">
-            <div className="flex items-center gap-gutter-lg">
-              <CategoryMegaMenu categories={categories} />
-              <MainNav categories={categories} />
-            </div>
-            {brands.length > 0 && (
-              <span className="hidden xl:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary text-on-tertiary font-label text-label-sm">
-                <Icon name="verified" className="text-body-md" />
-                Distributor of {brands.join(" · ")}
-              </span>
-            )}
-          </div>
+          <CategoryMegaMenu categories={categories} />
+          <MainNav categories={categories} />
         </nav>
-      </header>
+
+        <div className="flex items-center justify-end gap-gutter-sm sm:gap-gutter-md">
+          <SearchToggle className={iconButton} />
+          <Suspense fallback={<LoggedOutLinks />}>
+            <HeaderAccount />
+          </Suspense>
+          <CartLink className={iconButton} />
+        </div>
+      </HeaderShell>
+      {/* The navbar floats over the page; this keeps the content clear of it. */}
+      <div aria-hidden="true" className="h-(--header-h)" />
     </>
   );
 }

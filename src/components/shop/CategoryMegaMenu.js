@@ -35,10 +35,10 @@ export default function CategoryMegaMenu({ categories }) {
         aria-expanded={open}
         aria-controls="category-mega-menu"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity shadow-sm"
+        className="inline-flex items-center gap-gutter-sm pl-gutter-md pr-gutter-sm py-2 rounded-full bg-secondary text-on-secondary font-label text-label-lg hover:brightness-110 transition shadow-md shadow-secondary/30"
       >
         <Icon name="menu" className="text-title-md" />
-        SHOP BY CATEGORIES
+        Categories
         <Icon
           name={open ? "expand_less" : "expand_more"}
           className="text-title-md"

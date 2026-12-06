@@ -131,6 +131,11 @@
   }
 }
 
+/* Height reserved for the floating navbar (12px gap + pill + 12px gap). */
+:root {
+  --header-h: 5.25rem;
+}
+
 /* Material Symbols (loaded in the root layout) */
 .material-symbols-outlined {
   display: inline-block;

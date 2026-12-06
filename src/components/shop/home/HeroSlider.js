@@ -42,7 +42,8 @@ export default function HeroSlider({ slides }) {
     <section
       aria-roledescription="carousel"
       aria-label="Featured"
-      className="relative isolate overflow-hidden bg-surface"
+      // The navbar floats over the top of the hero, so the hero starts under it.
+      className="relative isolate overflow-hidden bg-surface -mt-(--header-h)"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setHovered(true)}
@@ -63,7 +64,7 @@ export default function HeroSlider({ slides }) {
         if (Math.abs(dx) > 50) go(dx < 0 ? index + 1 : index - 1);
       }}
     >
-      <div className="relative h-[640px] sm:h-[540px] lg:h-[600px] xl:h-[640px]">
+      <div className="relative h-[calc(640px+var(--header-h))] sm:h-[calc(540px+var(--header-h))] lg:h-[calc(600px+var(--header-h))] xl:h-[calc(640px+var(--header-h))]">
         {slides.map((s, i) => (
           <Slide
             key={s.id}
@@ -224,7 +225,7 @@ function Slide({ slide: s, active, first, label, reduced }) {
       )}
 
       {hasText && (
-        <div className="h-full max-w-7xl mx-auto px-page-margin flex items-start sm:items-center pt-gutter-xl sm:pt-0 sm:pb-16">
+        <div className="h-full max-w-7xl mx-auto px-page-margin flex items-start sm:items-center pt-[calc(var(--header-h)+2rem)] sm:pt-(--header-h) sm:pb-16">
           <div
             className={`max-w-2xl flex flex-col items-start gap-gutter-md sm:gap-gutter-lg transition-all duration-700 delay-150 ${
               active ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"

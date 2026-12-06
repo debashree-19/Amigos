@@ -6,8 +6,13 @@ import { Suspense } from "react";
 import Icon from "@/components/ui/Icon";
 import { NAV_LINKS } from "./nav-links";
 
+// An orange underline slides in under the hovered or current page.
 const linkClass = (active) =>
-  `font-label text-label-lg transition-colors ${active ? "text-secondary" : "text-on-surface hover:text-secondary"}`;
+  `relative py-1 font-label text-label-lg transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-secondary after:transition-transform after:duration-300 hover:text-secondary hover:after:scale-x-100 ${
+    active
+      ? "text-secondary after:scale-x-100"
+      : "text-on-surface after:scale-x-0"
+  }`;
 
 // The current path is request data, so it is read inside <Suspense>; the
 // fallback is the same navbar with nothing highlighted.
@@ -29,7 +34,7 @@ function Links({ categories, pathname }) {
     pathname.startsWith("/products") || pathname.startsWith("/category");
 
   return (
-    <div className="flex items-center gap-gutter-lg">
+    <div className="flex items-center gap-gutter-lg xl:gap-gutter-xl">
       <Link href="/" className={linkClass(pathname === "/")}>
         Home
       </Link>

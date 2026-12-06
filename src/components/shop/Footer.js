@@ -48,7 +48,9 @@ export default async function Footer() {
     <footer className="mt-auto bg-primary text-on-primary border-t-4 border-secondary">
       <div className="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
         <div className="lg:col-span-4 flex flex-col gap-gutter-md">
-          <Logo inverted />
+          <span className="self-start rounded-lg bg-white p-gutter-md shadow-md">
+            <Logo variant="full" className="h-24" />
+          </span>
           <p className="font-body text-body-sm text-primary-container">
             {site.description}
           </p>

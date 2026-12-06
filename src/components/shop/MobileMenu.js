@@ -30,13 +30,13 @@ export default function MobileMenu({ categories, account }) {
         aria-label="Open menu"
         aria-expanded={open}
         onClick={() => setOpen(true)}
-        className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary"
+        className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-white/70 text-on-surface hover:border-secondary hover:text-secondary transition-colors"
       >
         <Icon name="menu" className="text-title-lg" />
       </button>
 
       {open && (
-        <div className="lg:hidden fixed inset-0 z-50">
+        <div className="xl:hidden fixed inset-0 z-50">
           <button
             type="button"
             aria-label="Close menu"
