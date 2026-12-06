@@ -8,7 +8,7 @@ import { NAV_LINKS } from "./nav-links";
 
 // An orange underline slides in under the hovered or current page.
 const linkClass = (active) =>
-  `relative py-1 font-label text-label-lg transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-secondary after:transition-transform after:duration-300 hover:text-secondary hover:after:scale-x-100 ${
+  `relative whitespace-nowrap py-1 font-label text-label-lg transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-secondary after:transition-transform after:duration-300 hover:text-secondary hover:after:scale-x-100 ${
     active
       ? "text-secondary after:scale-x-100"
       : "text-on-surface after:scale-x-0"

@@ -19,9 +19,10 @@ export default async function HeaderAccount() {
         <Link
           href="/admin"
           className={`hidden md:inline-flex items-center gap-1 ${linkClass}`}
+          title="Admin panel"
         >
           <Icon name="admin_panel_settings" className="text-title-md" />
-          Admin
+          <span className="hidden 2xl:inline">Admin</span>
         </Link>
       )}
       <Link
@@ -30,7 +31,7 @@ export default async function HeaderAccount() {
         title={user.email}
       >
         <Icon name="account_circle" className="text-title-lg" />
-        <span className="hidden sm:inline max-w-28 truncate">
+        <span className="hidden 2xl:inline max-w-28 truncate">
           {user.name?.split(" ")[0]}
         </span>
       </Link>
