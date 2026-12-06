@@ -11,6 +11,8 @@ export const PRODUCTS_TAG = "products";
 export const ARTICLES_TAG = "articles";
 // About, Contact and Chamber pages (Phase 6) are cached under this tag.
 export const PAGES_TAG = "pages";
+// Home page hero slides (Admin › Home Banners).
+export const BANNERS_TAG = "banners";
 
 // First- and second-level categories for the navbar Products dropdown and the
 // Shop by Categories mega-menu. Cached until an admin change calls updateTag(CATEGORIES_TAG).

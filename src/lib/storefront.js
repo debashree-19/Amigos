@@ -1,10 +1,16 @@
 import mongoose from "mongoose";
 import { cacheLife, cacheTag } from "next/cache";
-import { BRANDS_TAG, CATEGORIES_TAG, PRODUCTS_TAG } from "@/lib/catalog";
+import {
+  BANNERS_TAG,
+  BRANDS_TAG,
+  CATEGORIES_TAG,
+  PRODUCTS_TAG,
+} from "@/lib/catalog";
 import { connectDB, isDbConfigured } from "@/lib/db";
 import { sanitizeDescription } from "@/lib/sanitize-description";
 import Brand from "@/models/Brand";
 import Category from "@/models/Category";
+import HomeBanner from "@/models/HomeBanner";
 import Product from "@/models/Product";
 
 // Storefront reads. Everything here is cached and expired by the admin's
@@ -493,4 +499,26 @@ export async function getHomeCategories() {
       count: count.get(c.id),
       image: c.image ?? photo.get(c.id) ?? null,
     }));
+}
+
+// Switched-on hero slides for the home page, in the admin's order.
+export async function getHomeBanners() {
+  "use cache";
+  cacheLife("max");
+  cacheTag(BANNERS_TAG);
+  if (!isDbConfigured()) return [];
+  await connectDB();
+  const rows = await HomeBanner.find({ isActive: true })
+    .sort({ sortOrder: 1, createdAt: 1 })
+    .lean();
+  return rows.map((b) => ({
+    id: String(b._id),
+    image: b.image.url,
+    alt: b.image.alt || b.heading || "",
+    mobileImage: b.mobileImage?.url ?? null,
+    heading: b.heading,
+    text: b.text,
+    buttonLabel: b.buttonLabel,
+    link: b.link,
+  }));
 }

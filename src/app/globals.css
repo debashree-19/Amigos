@@ -2,30 +2,31 @@
 
 /* Design tokens from design/rigol_india_store_design_system.md */
 @theme {
+  /* Brand: deep green and orange only, on warm greys and creams. */
   --color-brand-green: #003740;
   --color-brand-orange: #b95118;
-  --color-brand-yellow: #eab308;
   --color-primary: #003740;
   --color-on-primary: #ffffff;
-  --color-primary-container: #d5f6ff;
-  --color-on-primary-container: #001f25;
+  --color-primary-container: #dde9e5;
+  --color-on-primary-container: #002a31;
   --color-secondary: #b95118;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #ffede7;
-  --color-on-secondary-container: #351000;
-  --color-tertiary: #eab308;
-  --color-on-tertiary: #251a00;
-  --color-tertiary-container: #ffefd3;
-  --color-on-tertiary-container: #251a00;
+  --color-secondary-container: #f4efe8;
+  --color-on-secondary-container: #33261c;
+  /* A light orange for accents on the dark green. */
+  --color-tertiary: #f0894a;
+  --color-on-tertiary: #2a1205;
+  --color-tertiary-container: #f8ece2;
+  --color-on-tertiary-container: #3a1d0a;
   --color-surface: #ffffff;
-  --color-surface-dim: #ebf2f4;
-  --color-surface-container-low: #f7fdff;
-  --color-surface-container: #ebf2f4;
-  --color-surface-container-high: #dce4e6;
-  --color-on-surface: #151d1f;
-  --color-on-surface-variant: #40484a;
-  --color-outline: #586062;
-  --color-outline-variant: #c0c8ca;
+  --color-surface-dim: #ece9e3;
+  --color-surface-container-low: #f7f5f1;
+  --color-surface-container: #efece6;
+  --color-surface-container-high: #e3dfd8;
+  --color-on-surface: #1c1b19;
+  --color-on-surface-variant: #4b4741;
+  --color-outline: #6e6960;
+  --color-outline-variant: #d6d1c8;
   --color-error: #ba1a1a;
   --color-on-error: #ffffff;
 
@@ -89,6 +90,34 @@
 
   --default-transition-duration: 120ms;
   --ease-state-change: ease-out;
+
+  /* Home page sliders: the 5-second progress bar and the slow zoom on a slide. */
+  --animate-slide-progress: slide-progress 5s linear forwards;
+  --animate-ken-burns: ken-burns 8s ease-out forwards;
+  @keyframes slide-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes ken-burns {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}
+
+/* Sideways scrolling rows (home page carousels) without a visible scrollbar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Material Symbols (loaded in the root layout) */
