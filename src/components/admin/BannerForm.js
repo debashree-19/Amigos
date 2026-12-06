@@ -24,16 +24,28 @@ export default function BannerForm({ action, initial, submitLabel }) {
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-gutter-lg">
         <Card className="xl:col-span-2 p-gutter-lg flex flex-col gap-gutter-md">
           <p className="font-body text-body-sm text-on-surface-variant">
-            The text is shown over the left of the image. Leave it empty if the
-            image already has its own text.
+            The text is shown over the left of the image: the first heading line
+            in green, the second in orange, then the text in black. Leave it all
+            empty if the image already has its own text.
           </p>
-          <TextField
-            label="Heading"
-            name="heading"
-            defaultValue={v.heading}
-            error={errors.heading}
-            maxLength={120}
-          />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <TextField
+              label="Heading, first line (green)"
+              name="heading"
+              defaultValue={v.heading}
+              error={errors.heading}
+              hint="For example: A Legacy of Trust."
+              maxLength={80}
+            />
+            <TextField
+              label="Heading, second line (orange)"
+              name="highlight"
+              defaultValue={v.highlight}
+              error={errors.highlight}
+              hint="For example: A Vision for Tomorrow."
+              maxLength={80}
+            />
+          </div>
           <div className="flex flex-col gap-gutter-xs">
             <label
               htmlFor="field-text"

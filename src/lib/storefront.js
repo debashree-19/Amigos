@@ -517,6 +517,7 @@ export async function getHomeBanners() {
     alt: b.image.alt || b.heading || "",
     mobileImage: b.mobileImage?.url ?? null,
     heading: b.heading,
+    highlight: b.highlight ?? "",
     text: b.text,
     buttonLabel: b.buttonLabel,
     link: b.link,

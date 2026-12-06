@@ -7,7 +7,9 @@ const HomeBannerSchema = new Schema(
     image: { type: ImageSchema, required: true },
     // Optional portrait crop for phones; the desktop image is used when empty.
     mobileImage: ImageSchema,
+    // Heading's first line (green) and second line (orange).
     heading: { type: String, trim: true, default: "" },
+    highlight: { type: String, trim: true, default: "" },
     text: { type: String, trim: true, default: "" },
     buttonLabel: { type: String, trim: true, default: "" },
     link: { type: String, trim: true, default: "" },

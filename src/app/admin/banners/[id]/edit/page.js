@@ -43,6 +43,7 @@ async function EditBannerForm({ params }) {
     image: image(b.image),
     mobileImage: image(b.mobileImage),
     heading: b.heading,
+    highlight: b.highlight ?? "",
     text: b.text,
     buttonLabel: b.buttonLabel,
     link: b.link,

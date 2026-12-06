@@ -38,6 +38,7 @@ async function NewBannerForm() {
     image: null,
     mobileImage: null,
     heading: "",
+    highlight: "",
     text: "",
     buttonLabel: "",
     link: "",

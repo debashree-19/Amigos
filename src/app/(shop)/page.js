@@ -54,8 +54,8 @@ const VALUES = [
 const FALLBACK_SLIDES = [
   {
     path: "oscilloscopes",
-    eyebrow: "Test & Measurement",
-    heading: "Precision you can measure.",
+    heading: "Precision You Can Measure.",
+    highlight: "Instruments for Every Lab.",
     text: "Oscilloscopes, meters, analysers and sources for labs, industry and education.",
     buttonLabel: "Shop Instruments",
     link: "/products",
@@ -63,16 +63,16 @@ const FALLBACK_SLIDES = [
   },
   {
     path: "multimeters-and-field-testers",
-    eyebrow: "In the Field",
-    heading: "Instruments that go where the work is.",
+    heading: "Built for the Field.",
+    highlight: "Trusted on the Bench.",
     text: "Multimeters, clamp meters and testers you can rely on, on site and on the bench.",
     buttonLabel: "Shop Field Testers",
     link: "/category/multimeters-and-field-testers",
   },
   {
     path: "power-supplies-and-electronic-loads",
-    eyebrow: "Expert Advice",
-    heading: "Not sure which model fits?",
+    heading: "Not Sure Which Model Fits?",
+    highlight: "We'll Help You Choose.",
     text: "Tell us what you need to measure and we'll suggest the right instrument and send a quote.",
     buttonLabel: "Ask Our Team",
     link: "/contact",
@@ -115,8 +115,8 @@ export default async function Home() {
     <div className="bg-surface-container-low">
       <HeroSlider slides={slides} />
 
-      {/* Numbers card, overlapping the bottom of the hero. */}
-      <div className="relative z-30 max-w-7xl mx-auto px-page-margin -mt-8 lg:-mt-10">
+      {/* Numbers card, under the hero's wave. */}
+      <div className="relative z-30 max-w-7xl mx-auto px-page-margin pt-gutter-sm">
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-xl bg-outline-variant/70 border border-outline-variant/60 shadow-[0_20px_50px_-20px_rgba(0,55,64,0.35)]">
           {stats.map((s) => (
             <div

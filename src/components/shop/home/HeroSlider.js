@@ -9,8 +9,10 @@ import { imageUrl } from "@/lib/image-url";
 // animation ends → next slide). Pauses on hover, keyboard focus, a hidden tab
 // or the pause button; no autoplay for people who ask for reduced motion.
 //
-// A slide is either an admin banner (`image`: a full photo under white text)
-// or a built-in one (`product`: a product cut-out on a light studio backdrop).
+// A slide is either an admin banner (`image`: a full photo, washed white on
+// the left under the text) or a built-in one (`product`: a product cut-out on
+// a light studio backdrop). The heading's first line is green, `highlight`
+// (its second line) orange; an orange and green wave runs along the bottom.
 export default function HeroSlider({ slides }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -40,7 +42,7 @@ export default function HeroSlider({ slides }) {
     <section
       aria-roledescription="carousel"
       aria-label="Featured"
-      className="relative isolate overflow-hidden bg-primary text-on-primary"
+      className="relative isolate overflow-hidden bg-surface"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setHovered(true)}
@@ -61,7 +63,7 @@ export default function HeroSlider({ slides }) {
         if (Math.abs(dx) > 50) go(dx < 0 ? index + 1 : index - 1);
       }}
     >
-      <div className="relative h-[620px] sm:h-[520px] lg:h-[600px] xl:h-[640px]">
+      <div className="relative h-[640px] sm:h-[540px] lg:h-[600px] xl:h-[640px]">
         {slides.map((s, i) => (
           <Slide
             key={s.id}
@@ -74,77 +76,59 @@ export default function HeroSlider({ slides }) {
         ))}
       </div>
 
+      <Wave />
+
       {count > 1 && (
-        <div className="absolute inset-x-0 bottom-0 z-20">
-          <div className="max-w-7xl mx-auto px-page-margin pb-gutter-xl lg:pb-16 flex items-end justify-between gap-gutter-lg">
-            <div className="flex items-center gap-gutter-md">
-              <button
-                type="button"
-                onClick={() => setPaused((p) => !p)}
-                aria-label={paused ? "Play slides" : "Pause slides"}
-                className={`w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-md transition-colors ${
-                  slides[index].image
-                    ? "bg-white/15 text-white hover:bg-white/25"
-                    : "bg-primary/10 text-primary hover:bg-primary/20"
-                }`}
-              >
-                <Icon name={paused ? "play_arrow" : "pause"} size={22} />
-              </button>
-              <ol className="flex items-center gap-gutter-sm">
-                {slides.map((s, i) => (
-                  <li key={s.id}>
-                    <button
-                      type="button"
-                      onClick={() => go(i)}
-                      aria-label={`Show slide ${i + 1}`}
-                      aria-current={i === index ? "true" : undefined}
-                      className={`group flex flex-col items-start gap-1.5 py-gutter-xs font-mono text-label-sm tabular-nums ${
-                        slides[index].image ? "text-white" : "text-primary"
-                      }`}
+        <div className="absolute inset-x-0 bottom-0 z-30">
+          <div className="max-w-7xl mx-auto px-page-margin pb-12 sm:pb-14 lg:pb-16 flex items-center gap-gutter-md">
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? "Play slides" : "Pause slides"}
+              className="w-10 h-10 rounded-full flex items-center justify-center bg-white/80 text-primary shadow-sm backdrop-blur-md hover:bg-white transition-colors"
+            >
+              <Icon name={paused ? "play_arrow" : "pause"} size={22} />
+            </button>
+            <ol className="flex items-center gap-gutter-sm">
+              {slides.map((s, i) => (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    onClick={() => go(i)}
+                    aria-label={`Show slide ${i + 1}`}
+                    aria-current={i === index ? "true" : undefined}
+                    className="group flex flex-col items-start gap-1.5 py-gutter-xs font-mono text-label-sm tabular-nums text-primary"
+                  >
+                    <span
+                      className={
+                        i === index
+                          ? "opacity-100"
+                          : "opacity-60 group-hover:opacity-100"
+                      }
                     >
-                      <span
-                        className={
-                          i === index
-                            ? "opacity-100"
-                            : "opacity-60 group-hover:opacity-100"
-                        }
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span
-                        className={`relative block h-0.5 w-10 sm:w-16 overflow-hidden rounded-full ${
-                          slides[index].image ? "bg-white/30" : "bg-primary/20"
-                        }`}
-                      >
-                        {i === index && (
-                          <span
-                            key={index}
-                            onAnimationEnd={() => go(index + 1)}
-                            className="absolute inset-0 origin-left bg-tertiary animate-slide-progress"
-                            style={{
-                              animationPlayState: running
-                                ? "running"
-                                : "paused",
-                              ...(reduced && { transform: "scaleX(1)" }),
-                            }}
-                          />
-                        )}
-                        {i < index && (
-                          <span
-                            className={`absolute inset-0 ${
-                              slides[index].image
-                                ? "bg-white/70"
-                                : "bg-primary/50"
-                            }`}
-                          />
-                        )}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="hidden sm:flex items-center gap-gutter-sm">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="relative block h-0.5 w-10 sm:w-16 overflow-hidden rounded-full bg-primary/20">
+                      {i === index && (
+                        <span
+                          key={index}
+                          onAnimationEnd={() => go(index + 1)}
+                          className="absolute inset-0 origin-left bg-secondary animate-slide-progress"
+                          style={{
+                            animationPlayState: running ? "running" : "paused",
+                            ...(reduced && { transform: "scaleX(1)" }),
+                          }}
+                        />
+                      )}
+                      {i < index && (
+                        <span className="absolute inset-0 bg-primary/50" />
+                      )}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <div className="hidden sm:flex items-center gap-gutter-sm ml-gutter-md">
               {[
                 ["Previous slide", "arrow_back", -1],
                 ["Next slide", "arrow_forward", 1],
@@ -154,13 +138,9 @@ export default function HeroSlider({ slides }) {
                   type="button"
                   onClick={() => go(index + step)}
                   aria-label={label}
-                  className={`w-12 h-12 rounded-full border flex items-center justify-center backdrop-blur-md transition-colors ${
-                    slides[index].image
-                      ? "border-white/40 text-white hover:bg-white hover:text-primary"
-                      : "border-primary/30 text-primary hover:bg-primary hover:text-on-primary"
-                  }`}
+                  className="w-11 h-11 rounded-full border border-primary/25 bg-white/70 text-primary flex items-center justify-center backdrop-blur-md hover:bg-primary hover:text-on-primary hover:border-primary transition-colors"
                 >
-                  <Icon name={icon} size={22} />
+                  <Icon name={icon} size={20} />
                 </button>
               ))}
             </div>
@@ -171,9 +151,29 @@ export default function HeroSlider({ slides }) {
   );
 }
 
+// The orange and green swoosh along the bottom of the hero, rising to the
+// right; below it the page background, so the hero ends in a curve.
+function Wave() {
+  const band = (y0, y1, y2) =>
+    `M0,${y0} C520,${y0} 980,${y1} 1440,${y2} L1440,140 L0,140 Z`;
+  return (
+    <svg
+      viewBox="0 0 1440 140"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-20 w-full h-14 sm:h-24 lg:h-32"
+    >
+      <path d={band(116, 84, 0)} className="fill-primary" />
+      <path d={band(121, 92, 10)} className="fill-white" />
+      <path d={band(125, 99, 17)} className="fill-secondary" />
+      <path d={band(133, 117, 50)} className="fill-surface-container-low" />
+    </svg>
+  );
+}
+
 function Slide({ slide: s, active, first, label, reduced }) {
   const photo = Boolean(s.image);
-  const hasText = Boolean(s.heading || s.text);
+  const hasText = Boolean(s.heading || s.highlight || s.text);
   // With no button, the whole slide is the link.
   const wholeLink = s.link && !s.buttonLabel;
   const zoom = active && !reduced ? "animate-ken-burns" : "";
@@ -202,23 +202,21 @@ function Slide({ slide: s, active, first, label, reduced }) {
             />
           </picture>
           {hasText && (
-            <div className="absolute inset-0 -z-10 bg-linear-to-b sm:bg-linear-to-r from-primary/85 via-primary/40 to-transparent" />
+            <div className="absolute inset-0 -z-10 bg-linear-to-b from-white from-30% via-white/80 via-50% to-transparent to-75% sm:bg-linear-to-r sm:from-white sm:from-25% sm:via-white/75 sm:via-45% sm:to-transparent sm:to-70%" />
           )}
-          <div className="absolute inset-x-0 bottom-0 h-40 -z-10 bg-linear-to-t from-black/40 to-transparent" />
         </>
       ) : (
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_45%,#ffffff_0%,var(--color-surface-container-low)_45%,var(--color-surface-container-high)_100%)]">
           <div className="absolute -right-24 -top-24 w-[520px] h-[520px] rounded-full border border-primary/10" />
-          <div className="absolute right-24 bottom-[-180px] w-[420px] h-[420px] rounded-full bg-secondary/10 blur-3xl" />
           {s.product && (
-            <div className="absolute inset-x-0 bottom-20 h-[36%] sm:inset-y-0 sm:left-auto sm:h-auto sm:w-1/2 flex items-center justify-center px-page-margin">
+            <div className="absolute inset-x-0 bottom-24 h-[34%] sm:inset-y-0 sm:left-auto sm:h-auto sm:w-1/2 flex items-center justify-center px-page-margin">
               {/* biome-ignore lint/performance/noImgElement: Cloudinary-resized image */}
               <img
                 src={imageUrl(s.product, 900)}
                 alt=""
                 fetchPriority={first ? "high" : undefined}
                 loading={first ? undefined : "lazy"}
-                className={`max-h-full sm:max-h-[78%] w-auto max-w-full object-contain mix-blend-multiply ${zoom}`}
+                className={`max-h-full sm:max-h-[72%] w-auto max-w-full object-contain mix-blend-multiply ${zoom}`}
               />
             </div>
           )}
@@ -226,33 +224,27 @@ function Slide({ slide: s, active, first, label, reduced }) {
       )}
 
       {hasText && (
-        <div className="h-full max-w-7xl mx-auto px-page-margin flex items-start sm:items-center pt-gutter-xl sm:pt-0">
+        <div className="h-full max-w-7xl mx-auto px-page-margin flex items-start sm:items-center pt-gutter-xl sm:pt-0 sm:pb-16">
           <div
-            className={`max-w-xl flex flex-col items-start gap-gutter-md sm:gap-gutter-lg transition-all duration-700 delay-150 ${
+            className={`max-w-2xl flex flex-col items-start gap-gutter-md sm:gap-gutter-lg transition-all duration-700 delay-150 ${
               active ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
-            {s.eyebrow && (
-              <span className="inline-flex items-center gap-gutter-sm font-label text-label-lg uppercase tracking-[0.18em] text-secondary">
-                <span className="h-px w-8 bg-secondary" />
-                {s.eyebrow}
-              </span>
-            )}
-            {s.heading && (
-              <h2
-                className={`font-display font-bold text-[34px] leading-[1.05] sm:text-5xl xl:text-6xl tracking-tight text-balance ${
-                  photo ? "text-white" : "text-primary"
-                }`}
-              >
-                {s.heading}
-              </h2>
+            {(s.heading || s.highlight) && (
+              <div className="flex flex-col items-start gap-gutter-md">
+                <h2 className="font-display font-bold text-[34px] leading-[1.05] sm:text-5xl xl:text-[64px] tracking-tight text-balance">
+                  {s.heading && (
+                    <span className="block text-primary">{s.heading}</span>
+                  )}
+                  {s.highlight && (
+                    <span className="block text-secondary">{s.highlight}</span>
+                  )}
+                </h2>
+                <span className="block h-[3px] w-24 rounded-full bg-primary" />
+              </div>
             )}
             {s.text && (
-              <p
-                className={`font-body text-base sm:text-lg leading-relaxed max-w-lg text-pretty ${
-                  photo ? "text-white/85" : "text-on-surface-variant"
-                }`}
-              >
+              <p className="font-body font-medium text-base sm:text-xl leading-relaxed max-w-xl text-pretty text-on-surface">
                 {s.text}
               </p>
             )}
@@ -261,12 +253,12 @@ function Slide({ slide: s, active, first, label, reduced }) {
                 <Link
                   href={s.link}
                   tabIndex={active ? undefined : -1}
-                  className="group inline-flex items-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-secondary text-on-secondary font-label text-label-lg uppercase tracking-wider shadow-lg shadow-secondary/30 hover:brightness-110 transition"
+                  className="group inline-flex items-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-secondary text-on-secondary font-body font-semibold text-base sm:text-lg shadow-lg shadow-secondary/30 hover:brightness-110 transition"
                 >
                   {s.buttonLabel}
                   <Icon
                     name="arrow_forward"
-                    size={18}
+                    size={20}
                     className="transition-transform group-hover:translate-x-1"
                   />
                 </Link>
@@ -274,9 +266,7 @@ function Slide({ slide: s, active, first, label, reduced }) {
                   <Link
                     href={s.secondary.href}
                     tabIndex={active ? undefined : -1}
-                    className={`inline-flex items-center gap-gutter-xs font-label text-label-lg uppercase tracking-wider underline-offset-8 hover:underline ${
-                      photo ? "text-white" : "text-primary"
-                    }`}
+                    className="inline-flex items-center gap-gutter-xs font-body font-semibold text-base text-primary underline-offset-8 hover:underline"
                   >
                     {s.secondary.label}
                   </Link>
@@ -288,7 +278,6 @@ function Slide({ slide: s, active, first, label, reduced }) {
       )}
     </>
   );
-
   const className = `absolute inset-0 transition-opacity duration-1000 ease-out ${
     active ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
   }`;
@@ -306,7 +295,7 @@ function Slide({ slide: s, active, first, label, reduced }) {
         <Link
           href={s.link}
           tabIndex={active ? undefined : -1}
-          aria-label={s.heading || s.alt || "Open"}
+          aria-label={s.heading || s.highlight || s.alt || "Open"}
           className="absolute inset-0 z-[5]"
         />
       )}

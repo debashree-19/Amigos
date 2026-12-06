@@ -25,7 +25,8 @@ const BannerInput = z
   .object({
     image: imageField("banners").nullable(),
     mobileImage: imageField("banners").nullable(),
-    heading: z.string().trim().max(120),
+    heading: z.string().trim().max(80),
+    highlight: z.string().trim().max(80),
     text: z.string().trim().max(300),
     buttonLabel: z.string().trim().max(40),
     link,
@@ -52,6 +53,7 @@ export async function saveBanner(id, _prev, formData) {
     image: parseJson(formData.get("image")),
     mobileImage: parseJson(formData.get("mobileImage")),
     heading: String(formData.get("heading") ?? ""),
+    highlight: String(formData.get("highlight") ?? ""),
     text: String(formData.get("text") ?? ""),
     buttonLabel: String(formData.get("buttonLabel") ?? ""),
     link: String(formData.get("link") ?? ""),
@@ -80,6 +82,7 @@ export async function saveBanner(id, _prev, formData) {
   doc.set({
     image: data.image,
     heading: data.heading,
+    highlight: data.highlight,
     text: data.text,
     buttonLabel: data.buttonLabel,
     link: data.link,

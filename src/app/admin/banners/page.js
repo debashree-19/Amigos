@@ -61,7 +61,7 @@ async function BannerTable() {
           <tbody>
             {banners.map((b) => {
               const id = String(b._id);
-              const name = b.heading || `Slide ${b.sortOrder}`;
+              const name = b.heading || b.highlight || `Slide ${b.sortOrder}`;
               return (
                 <tr key={id} className={table.tr}>
                   <td className={table.td}>
@@ -77,7 +77,16 @@ async function BannerTable() {
                       href={`/admin/banners/${id}/edit`}
                       className="hover:text-secondary font-title text-title-md"
                     >
-                      {b.heading || (
+                      {b.heading || b.highlight ? (
+                        <>
+                          <span className="block text-primary">
+                            {b.heading}
+                          </span>
+                          <span className="block text-secondary">
+                            {b.highlight}
+                          </span>
+                        </>
+                      ) : (
                         <span className="text-on-surface-variant">
                           (no text)
                         </span>
