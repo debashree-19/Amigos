@@ -78,9 +78,44 @@ const REASONS = [
 // The hero photo; the oscilloscopes category photo is used if it's off sale.
 const HERO_PRODUCT = "rigol-dho4000-series-digital-oscilloscope";
 
-const TEAM = [
-  { name: "Sushil Bansal", role: "Director" },
-  { name: "Shallu", role: "Director" },
+// "Meet Our Leaders": the directors' messages, word for word from the client's
+// "directors message 1" and "2" documents. `photo` is a portrait URL; until
+// the client sends real portraits each leader gets a name card instead.
+const LEADERS = [
+  {
+    name: ["Sushil", "Bansal"],
+    role: "Director",
+    photo: null,
+    heading: ["Leading with Vision,", "Building with Trust."],
+    blocks: [
+      "Every great business begins with a vision, but its true success lies in the trust it builds and the value it creates.",
+      "At Amigos Global Solutions Private Limited, our vision is to create more than a business. We aspire to create lasting connections with our customers, partners and associates by bringing together quality, reliability and a genuine commitment to excellence.",
+      "The incorporation of Amigos Global Solutions Private Limited in 2026 marks an exciting new chapter in our journey. Building upon the foundation established through Amigos Scientific Solutions in 2022, we look forward to embracing new opportunities, exploring emerging technologies and expanding our horizons.",
+      "We understand that every customer has unique expectations, and we consider it our responsibility to listen, understand and deliver solutions that create real value. We believe in delivering quality, embracing innovation and fostering lasting partnerships. Every customer relationship is an opportunity to strengthen trust, and every challenge is an opportunity to evolve and grow.",
+      "As we move forward, our commitment remains simple: to conduct business with honesty, serve with dedication and grow together with everyone who places their trust in us.",
+      "We sincerely thank our customers, business associates and well-wishers for being an integral part of our journey. Your trust inspires us, your support motivates us, and your success remains an important part of our vision.",
+    ],
+    closing:
+      "Together, let us build connections, create possibilities and achieve greater milestones.",
+  },
+  {
+    name: ["Shallu", "Bansal"],
+    role: "Director",
+    photo: null,
+    heading: ["Alone I Can Win.", "Together We Can Conquer."],
+    subheading: "Growing Together, Connecting Through Relationships.",
+    blocks: [
+      "The true strength of a business lies not just in the products it offers, but in the relationships it builds and the trust it earns.",
+      "At Amigos Global Solutions Private Limited, I see our company as more than just an organisation. It is a commitment to valuing people, nurturing relationships and creating an environment where every customer and business partner feels confident, respected and appreciated.",
+      "I believe that the heart of every successful business lies in its people and the relationships it nurtures. We strive to ensure that everyone associated with us feels valued, respected and confident in being part of our journey.",
+      {
+        quote:
+          "For me, success is not just about reaching milestones; it is about growing together, earning trust and making a positive difference through our work. Our greatest achievement is the confidence people place in us.",
+      },
+      "I am truly grateful to everyone who becomes a part of our journey. Your trust gives meaning to our efforts and inspires us to keep moving forward. I look forward to building meaningful relationships and creating a future filled with shared opportunities and possibilities.",
+    ],
+    closing: "Because the best journeys are those we grow through together.",
+  },
 ];
 
 export default async function AboutPage() {
@@ -395,41 +430,6 @@ export default async function AboutPage() {
         </figure>
       </section>
 
-      {/* Team */}
-      <section className="max-w-7xl mx-auto px-page-margin pb-section flex flex-col items-center gap-gutter-lg">
-        <h2 className="font-display text-display-lg-mobile lg:text-headline-lg text-primary">
-          Our Team
-        </h2>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg w-full max-w-2xl">
-          {TEAM.map((m) => (
-            <li
-              key={m.name}
-              className="rounded-lg border border-outline-variant bg-surface shadow-sm p-gutter-lg flex flex-col items-center gap-gutter-sm text-center"
-            >
-              <span
-                aria-hidden="true"
-                className="w-24 h-24 rounded-full bg-primary text-on-primary flex items-center justify-center font-display text-headline-lg"
-              >
-                {m.name
-                  .split(" ")
-                  .map((w) => w[0])
-                  .join("")}
-              </span>
-              <span className="font-title text-title-lg text-on-surface">
-                {m.name}
-              </span>
-              <span className="px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm uppercase">
-                {m.role}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="font-body text-[17px] leading-7 text-on-surface-variant text-center">
-          Thank you for being a part of our journey. We look forward to growing
-          together.
-        </p>
-      </section>
-
       {/* Closing banner */}
       <section className="relative overflow-hidden bg-primary text-on-primary">
         <div aria-hidden="true" className="h-2 bg-secondary" />
@@ -515,7 +515,157 @@ export default async function AboutPage() {
           </ContactLine>
         </address>
       </section>
+
+      {/* Meet Our Leaders */}
+      <section
+        id="leaders"
+        className="relative bg-surface-container-low border-t border-outline-variant"
+      >
+        <div aria-hidden="true" className="h-1.5 bg-secondary" />
+        <div className="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-16 lg:gap-24">
+          <header className="flex flex-col items-center text-center gap-gutter-sm">
+            <h2 className="font-display text-display-lg-mobile lg:text-display-lg">
+              <span className="text-primary">Meet Our </span>
+              <span className="text-secondary">Leaders</span>
+            </h2>
+            <span
+              aria-hidden="true"
+              className="w-24 h-1 rounded-full bg-primary"
+            />
+            <p className="font-body text-[17px] leading-7 text-on-surface-variant max-w-xl">
+              The people behind our vision, values and commitment.
+            </p>
+          </header>
+
+          {LEADERS.map((l, i) => (
+            <Leader key={l.name.join(" ")} leader={l} flip={i % 2 === 1} />
+          ))}
+
+          <p className="font-headline text-headline-md italic text-center text-primary">
+            Thank you for being a part of our journey.{" "}
+            <span className="text-secondary">
+              We look forward to growing together.
+            </span>
+          </p>
+        </div>
+      </section>
     </>
+  );
+}
+
+// One director: a portrait (or name card) beside their message. The card
+// stays in view while the message scrolls on wide screens; every other
+// leader sits on the right.
+function Leader({ leader: l, flip }) {
+  const fullName = l.name.join(" ");
+  return (
+    <article className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-16 items-start">
+      <div
+        className={`lg:col-span-4 lg:sticky lg:top-36 ${flip ? "lg:order-2" : ""}`}
+      >
+        <div
+          className={`relative isolate overflow-hidden rounded-lg bg-primary ${
+            // A portrait needs room; the name card on its own stays compact.
+            l.photo ? "aspect-[4/5]" : ""
+          } shadow-lg border-b-8 border-secondary bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:24px_24px]`}
+        >
+          {l.photo ? (
+            // biome-ignore lint/performance/noImgElement: Cloudinary-resized portrait
+            <img
+              src={imageUrl(l.photo, 700)}
+              alt={fullName}
+              loading="lazy"
+              className="absolute inset-0 -z-10 w-full h-full object-cover"
+            />
+          ) : (
+            <span
+              aria-hidden="true"
+              className="absolute -top-10 -right-2 font-display text-[260px] leading-none text-white/[0.06] select-none"
+            >
+              &ldquo;
+            </span>
+          )}
+          <div
+            className={`p-gutter-xl flex flex-col items-start gap-gutter-sm ${
+              l.photo
+                ? "absolute inset-x-0 bottom-0 bg-linear-to-t from-primary via-primary/80 to-transparent pt-24"
+                : "relative pt-16"
+            }`}
+          >
+            <span className="px-gutter-sm py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm uppercase tracking-wider">
+              {l.role}
+            </span>
+            <p className="font-display text-[44px] leading-[1.05]">
+              <span className="block text-white">{l.name[0]}</span>
+              <span className="block text-tertiary">{l.name[1]}</span>
+            </p>
+            <p className="font-body text-body-md text-primary-container">
+              {site.legalName}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        className={`lg:col-span-8 flex flex-col gap-gutter-lg ${flip ? "lg:order-1" : ""}`}
+      >
+        <div className="flex flex-col items-start gap-gutter-md">
+          <span className="inline-flex items-center gap-gutter-sm font-label text-label-lg text-secondary uppercase tracking-widest">
+            <Icon name="format_quote" size={22} />
+            Message from the Director
+          </span>
+          <h3 className="font-display text-display-lg-mobile lg:text-[40px] lg:leading-[1.15]">
+            <span className="block text-primary">{l.heading[0]}</span>
+            <span className="block text-secondary">{l.heading[1]}</span>
+          </h3>
+          {l.subheading && (
+            <p className="font-headline text-headline-md italic text-on-surface-variant">
+              {l.subheading}
+            </p>
+          )}
+          <span
+            aria-hidden="true"
+            className="w-24 h-1 rounded-full bg-primary"
+          />
+        </div>
+
+        <div className="flex flex-col gap-gutter-md font-body text-[17px] leading-7 text-on-surface max-w-3xl">
+          {l.blocks.map((b) =>
+            typeof b === "string" ? (
+              <p key={b}>{b}</p>
+            ) : (
+              <blockquote
+                key={b.quote}
+                className="my-gutter-sm rounded-lg bg-secondary-container border-l-8 border-secondary p-gutter-lg font-headline text-headline-md text-primary"
+              >
+                {b.quote}
+              </blockquote>
+            ),
+          )}
+        </div>
+
+        <p className="max-w-3xl md:border-l-4 md:border-secondary md:pl-gutter-lg font-headline text-headline-md italic text-primary">
+          {l.closing}
+        </p>
+
+        <footer className="flex items-center gap-gutter-md pt-gutter-md border-t border-outline-variant max-w-3xl">
+          <span className="w-12 h-12 shrink-0 rounded-full bg-primary text-tertiary flex items-center justify-center">
+            <Icon name="draw" size={24} />
+          </span>
+          <span className="flex flex-col">
+            <span className="font-body text-body-md text-on-surface-variant">
+              Warm regards,
+            </span>
+            <span className="font-display text-headline-md text-primary">
+              {fullName}
+            </span>
+            <span className="font-body text-body-sm text-on-surface-variant">
+              {l.role}, {site.legalName}
+            </span>
+          </span>
+        </footer>
+      </div>
+    </article>
   );
 }
 
