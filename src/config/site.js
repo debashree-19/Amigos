@@ -15,7 +15,7 @@ export const site = {
     country: "India",
   },
   phone: "+91-7056115255",
-  email: "sushil@amigosolutions.net",
+  email: "info@amigosdigitech.com",
   whatsapp: "917056115255", // country code + number, for wa.me links
   gstin: "06ABECA5424C1Z6", // 06 = Haryana: CGST+SGST for Haryana buyers, IGST otherwise
   // TODO(Amigos): shipping charges are awaiting the client's decision.

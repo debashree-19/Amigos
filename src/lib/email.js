@@ -21,6 +21,7 @@ export async function sendEmail({ to, subject, html, text }) {
       body: JSON.stringify({
         from: process.env.EMAIL_FROM || `${site.name} <onboarding@resend.dev>`,
         to: [to],
+        reply_to: site.email,
         subject,
         html,
         text,
@@ -76,9 +77,9 @@ export function actionEmail({ name, intro, button, url, outro }) {
 <p style="margin:0 0 24px;font-size:13px;word-break:break-all"><a href="${escapeHtml(url)}" style="color:#003740">${escapeHtml(url)}</a></p>
 <p style="margin:0;font-size:13px;line-height:1.6;color:#6e6960">${escapeHtml(outro)}</p>
 </td></tr>
-<tr><td style="background:#f7f5f1;padding:16px 28px;font-size:12px;color:#6e6960">${escapeHtml(site.legalName)}, ${escapeHtml(site.address.city)}, ${escapeHtml(site.address.state)}</td></tr>
+<tr><td style="background:#f7f5f1;padding:16px 28px;font-size:12px;color:#6e6960">${escapeHtml(site.legalName)}, ${escapeHtml(site.address.city)}, ${escapeHtml(site.address.state)}<br>Questions? Write to <a href="mailto:${escapeHtml(site.email)}" style="color:#003740">${escapeHtml(site.email)}</a></td></tr>
 </table></td></tr></table>
 </body></html>`;
-  const text = `${greeting}\n\n${intro}\n\n${button}: ${url}\n\n${outro}\n\n${site.legalName}`;
+  const text = `${greeting}\n\n${intro}\n\n${button}: ${url}\n\n${outro}\n\n${site.legalName}\nQuestions? Write to ${site.email}`;
   return { html, text };
 }
