@@ -22,15 +22,36 @@ const mapQuery = encodeURIComponent(
 export default function ContactPage({ searchParams }) {
   return (
     <>
-      <section className="bg-primary text-on-primary border-b-4 border-secondary">
-        <div className="max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xs">
+      {/* The navbar floats over the top of the banner photo */}
+      <section className="relative isolate overflow-hidden bg-primary text-on-primary border-b-4 border-secondary -mt-(--header-h)">
+        <picture className="absolute inset-0 -z-10">
+          <source
+            media="(max-width: 639px)"
+            srcSet="/banner/contact-us-mobile.webp"
+          />
+          <source
+            media="(max-width: 1279px)"
+            srcSet="/banner/contact-us-md.webp"
+          />
+          <img
+            src="/banner/contact-us.webp"
+            alt=""
+            fetchPriority="high"
+            className="w-full h-full object-cover object-right"
+          />
+        </picture>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-linear-to-b from-primary/90 via-primary/75 to-primary/30 sm:bg-linear-to-r sm:from-primary/85 sm:via-primary/55 sm:to-transparent sm:to-70%"
+        />
+        <div className="max-w-7xl mx-auto px-page-margin pt-[calc(var(--header-h)+3rem)] pb-16 lg:pb-24 lg:pt-[calc(var(--header-h)+4rem)] flex flex-col gap-gutter-xs">
           <span className="font-label text-label-lg text-tertiary uppercase tracking-wider">
             Contact Us
           </span>
-          <h1 className="font-display text-display-lg-mobile lg:text-display-lg">
+          <h1 className="font-display text-display-lg-mobile lg:text-display-lg max-w-2xl">
             Let&apos;s Connect and Grow Together!
           </h1>
-          <p className="font-body text-body-md text-primary-container max-w-3xl">
+          <p className="font-body text-body-md text-white/90 max-w-xl">
             Whether you are looking for a specific scientific instrument, need
             assistance selecting the right equipment or have a business enquiry,
             our team would be happy to hear from you.
