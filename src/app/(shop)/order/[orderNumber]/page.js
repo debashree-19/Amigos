@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import PayButton from "@/components/shop/PayButton";
 import Icon from "@/components/ui/Icon";
 import { requireUser } from "@/lib/auth-guards";
 import { connectDB } from "@/lib/db";
@@ -22,20 +23,21 @@ const dateTime = new Intl.DateTimeFormat("en-IN", {
   timeZone: "Asia/Kolkata",
 });
 
-export default function OrderPage({ params }) {
+export default function OrderPage({ params, searchParams }) {
   return (
     <Suspense
       fallback={
         <div className="max-w-7xl mx-auto px-page-margin py-section h-96" />
       }
     >
-      <OrderDetails params={params} />
+      <OrderDetails params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function OrderDetails({ params }) {
+async function OrderDetails({ params, searchParams }) {
   const { orderNumber } = await params;
+  const { pay } = await searchParams;
   const user = await requireUser(`/order/${orderNumber}`);
   if (!/^AMG\d{6,}$/.test(orderNumber)) notFound();
   await connectDB();
@@ -58,7 +60,7 @@ async function OrderDetails({ params }) {
       icon: "schedule",
       badge: "AWAITING PAYMENT",
       title: "Your order is placed",
-      text: `Complete payment by ${dateTime.format(o.expiresAt)} to confirm it. Online payment will open here.`,
+      text: `Complete payment by ${dateTime.format(o.expiresAt)} to confirm it.`,
     },
     expired: {
       icon: "timer_off",
@@ -283,14 +285,11 @@ async function OrderDetails({ params }) {
           </div>
           <div className="flex flex-col gap-gutter-sm pt-gutter-xs">
             {status === "pending_payment" && (
-              <button
-                type="button"
-                disabled
-                className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg disabled:opacity-60 disabled:cursor-not-allowed"
-              >
-                <Icon name="lock" className="text-title-md" />
-                Pay {formatInr(o.amounts.total)} (opens soon)
-              </button>
+              <PayButton
+                orderNumber={o.orderNumber}
+                total={o.amounts.total}
+                autoOpen={pay === "1"}
+              />
             )}
             <Link
               href="/products"

@@ -28,7 +28,7 @@ export default function CheckoutForm({ defaults, email }) {
   const f = result?.fields ?? {};
 
   useEffect(() => {
-    if (result?.orderNumber) router.push(`/order/${result.orderNumber}`);
+    if (result?.orderNumber) router.push(`/order/${result.orderNumber}?pay=1`);
   }, [result, router]);
 
   if (!hydrated || (cart.items.length && !data && !error))
